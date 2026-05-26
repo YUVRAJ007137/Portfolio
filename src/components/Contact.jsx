@@ -74,7 +74,7 @@ const Contact = () => {
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
         <div className="contact__header">
-          <span className="section-num">05</span>
+          <span className="section-num">06</span>
           <h2 className="contact__heading">
             Got an idea?<br />
             <span className="contact__heading-green">Let's connect.</span>

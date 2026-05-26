@@ -21,7 +21,7 @@ const AboutStatement = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-num">04</span>
+          <span className="section-num">05</span>
           <h2 className="section-title">About</h2>
         </motion.div>
 

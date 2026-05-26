@@ -4,6 +4,7 @@ import StatsTicker from '../components/StatsTicker';
 import ExperienceTimeline from '../components/ExperienceTimeline';
 import Education from '../components/Education';
 import ProjectsTerminal from '../components/ProjectsTerminal';
+import YouTubeVideos from '../components/YouTubeVideos';
 import AboutStatement from '../components/AboutStatement';
 import Contact from '../components/Contact';
 import GitHubStats from '../components/GitHubStats';
@@ -16,6 +17,7 @@ const Home = () => {
       <ExperienceTimeline />
       <Education />
       <ProjectsTerminal />
+      <YouTubeVideos />
       <GitHubStats />
       <AboutStatement />
       <Contact />

@@ -1,0 +1,188 @@
+/* ─── YOUTUBE VIDEOS ─── */
+.yt-videos {
+  width: 100%;
+  padding: 80px 0 40px;
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.yt-videos__header-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.yt-videos__header {
+  margin-bottom: 50px;
+}
+
+/* ─── INFINITE MARQUEE ─── */
+.yt-marquee {
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+}
+
+.yt-marquee__track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: marquee-scroll 10s linear infinite;
+}
+
+.yt-marquee__track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ─── CARD ─── */
+.yt-card {
+  flex-shrink: 0;
+  width: 400px;
+  background: rgba(18, 18, 18, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
+  filter: blur(0px) brightness(1);
+  transform: scale(1);
+}
+
+/* When ANY card in the track is hovered, dim + blur ALL cards */
+.yt-marquee__track:hover .yt-card {
+  filter: blur(2.5px) brightness(0.5);
+  transform: scale(0.95);
+}
+
+/* Then un-blur the ONE card being hovered */
+.yt-marquee__track:hover .yt-card:hover {
+  filter: blur(0px) brightness(1);
+  transform:  scale(1.0);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Thumbnail */
+.yt-card__thumbnail {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+
+.yt-card__thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.yt-marquee__track:hover .yt-card:hover .yt-card__thumbnail img {
+  transform: scale(1.05);
+}
+
+/* Card Info */
+.yt-card__info {
+  padding: 18px 22px 20px;
+}
+
+.yt-card__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Stats Row */
+.yt-card__stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.yt-card__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.yt-card__stat svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.8;
+}
+
+.yt-card__dot {
+  color: var(--green);
+  opacity: 0.4;
+  font-size: 10px;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .yt-videos {
+    padding: 80px 0 60px;
+  }
+
+  .yt-videos__header-wrap {
+    padding: 0 24px;
+  }
+
+  .yt-card {
+    width: 300px;
+  }
+
+  .yt-marquee__track {
+    gap: 16px;
+  }
+}
+
+/* ─── LIGHT THEME ─── */
+[data-theme="light"] .yt-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(21, 128, 61, 0.15);
+  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+}
+
+[data-theme="light"] .yt-marquee__track:hover .yt-card {
+  filter: blur(2.5px) brightness(0.85);
+}
+
+[data-theme="light"] .yt-marquee__track:hover .yt-card:hover {
+  filter: blur(0px) brightness(1);
+  border-color: rgba(21, 128, 61, 0.4);
+  box-shadow:
+    0 20px 50px rgba(17, 24, 39, 0.12),
+    0 0 24px rgba(21, 128, 61, 0.1);
+}
+
+[data-theme="light"] .yt-card__title {
+  color: #1a1a1a;
+}
+
+[data-theme="light"] .yt-card__stat {
+  color: #15803d;
+}
+
+[data-theme="light"] .yt-card__dot {
+  color: #15803d;
+}

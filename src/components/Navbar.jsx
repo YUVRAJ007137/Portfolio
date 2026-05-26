@@ -20,7 +20,7 @@ const Navbar = () => {
 
       // Active section detection (only on home page)
       if (window.location.pathname === '/') {
-        const sections = ['work', 'education', 'projects', 'about', 'contact'];
+        const sections = ['work', 'education', 'projects', 'youtube-videos', 'about', 'contact'];
         for (const id of sections.reverse()) {
           const el = document.getElementById(id);
           if (el && el.getBoundingClientRect().top < 300) {
@@ -54,6 +54,7 @@ const Navbar = () => {
     { href: '/#work', label: 'Work', match: 'work' },
     { href: '/#education', label: 'Education', match: 'education' },
     { href: '/#projects', label: 'Projects', match: 'projects' },
+    { href: '/#youtube-videos', label: 'YouTube Videos', match: 'youtube-videos' },
     { href: '/#about', label: 'About', match: 'about' },
     { href: '/#contact', label: 'Contact', match: 'contact' },
     { href: '/blog', label: 'Blog', match: 'blog' },
