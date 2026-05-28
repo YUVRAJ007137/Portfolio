@@ -59,7 +59,7 @@ const Hero = () => {
       <div className="hero__content">
         <div className="hero__label">
           <span className="hero__label-line" />
-          <span className={`hero__label-text ${phase >= 2 ? 'show' : ''}`}>Full-Stack Developer</span>
+          <span className={`hero__label-text ${phase >= 2 ? 'show' : ''}`}>Full-stack developer with AI integration skills</span>
         </div>
 
         <h1 className="hero__name">
