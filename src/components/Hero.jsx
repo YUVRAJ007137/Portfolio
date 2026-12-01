@@ -184,8 +184,8 @@ const Hero = () => {
               <span>Live Systems Shipped</span>
             </div>
             <div className="hero__metric live-hover-pill" style={{ '--pill-delay': '0.7s' }}>
-              <strong>&lt;100ms</strong>
-              <span>Real-Time CV Pipeline</span>
+              <strong>0 &rarr; 1</strong>
+              <span>Product Management</span>
             </div>
             <div className="hero__metric live-hover-pill" style={{ '--pill-delay': '1.4s' }}>
               <strong>BE AI</strong>

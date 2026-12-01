@@ -395,8 +395,8 @@ export const skillGroups = [
     items: ["Flask", "Node.js", "Supabase", "Firebase", "PostgreSQL", "MySQL", "PHP"],
   },
   {
-    title: "Mobile & Tooling",
-    items: ["Flutter", "Dart", "Git", "Vite", "Vercel", "Android Studio"],
+    title: "Product, Mobile & Tooling",
+    items: ["Product Management", "Flutter", "Dart", "Git", "Vite", "Vercel", "Android Studio"],
   },
 ];
 

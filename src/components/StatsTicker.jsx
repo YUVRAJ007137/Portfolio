@@ -22,7 +22,7 @@ const primaryStripItems = [
 const secondaryStripItems = [
   '12+ Live Systems',
   '24 Public GitHub Repos',
-  '<100ms Real-Time CV',
+  'Product Management',
   'End-to-End Encrypted',
   'BE Artificial Intelligence',
   'Full-Stack & AI',
