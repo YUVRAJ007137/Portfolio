@@ -1,0 +1,104 @@
+/* ─── CINEMATIC FILM-LEADER THEME WIPE ─── */
+.theme-wipe {
+  position: fixed;
+  top: -18vh;
+  left: 0;
+  width: 76px;
+  height: 136vh;
+  margin-left: -38px;
+  rotate: -3.5deg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2500;
+  background: linear-gradient(180deg, var(--wipe-accent), var(--wipe-accent-2));
+  color: var(--wipe-on);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.42);
+  border-right: 1.5px solid rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 0 44px rgba(var(--accent-rgb), 0.6),
+    -14px 0 34px rgba(0, 0, 0, 0.52),
+    14px 0 34px rgba(0, 0, 0, 0.46);
+  view-transition-name: film-leader-ribbon;
+}
+
+.theme-wipe__track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.theme-wipe__chunk {
+  display: inline-block;
+}
+
+.theme-wipe__perf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45) 0px,
+    rgba(0, 0, 0, 0.45) 8px,
+    transparent 8px,
+    transparent 20px
+  );
+  opacity: 0.72;
+}
+
+.theme-wipe__perf--left {
+  left: 4px;
+}
+
+.theme-wipe__perf--right {
+  right: 4px;
+}
+
+/* Disable default UA fade so WAAPI slanted clip-path & ribbon sweep control full wipe */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+::view-transition-group(film-leader-ribbon) {
+  z-index: 20;
+  animation: none;
+}
+
+::view-transition-old(film-leader-ribbon) {
+  display: none;
+}
+
+::view-transition-new(film-leader-ribbon) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(film-leader-ribbon) {
+    animation: none !important;
+  }
+}

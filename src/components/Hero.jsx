@@ -1,12 +1,34 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { FiArrowRight, FiCheck, FiCopy, FiCpu, FiVideo } from 'react-icons/fi';
+import React, { Component, Suspense, lazy, useState } from 'react';
+import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { FiArrowRight, FiCheck, FiCopy } from 'react-icons/fi';
 import { SiNextdotjs, SiPython, SiReact, SiTypescript } from 'react-icons/si';
 import { profile } from '../data/portfolioData';
+import { useTheme } from '../context/ThemeContext';
+import CameraFallback from './camera/CameraFallback';
 import ViewfinderBox from './ViewfinderBox';
 import SlotText from './SlotText';
 import './Hero.css';
+
+const LazyCameraScene = lazy(() => import('./camera/CameraScene'));
+
+class CameraErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback;
+    }
+    return this.props.children;
+  }
+}
 
 const headlineContainer = {
   hidden: { opacity: 0 },
@@ -26,54 +48,10 @@ const headlineWord = {
   },
 };
 
-const Hero = () => {
+const Hero = ({ onOpenPalette }) => {
   const [copied, setCopied] = useState(false);
-  const [visualMode, setVisualMode] = useState('cinema');
-  const stageRef = useRef(null);
-  const scrollingRef = useRef(false);
-  const scrollResetRef = useRef(0);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const springX = useSpring(mouseX, { stiffness: 150, damping: 22 });
-  const springY = useSpring(mouseY, { stiffness: 150, damping: 22 });
-  const rotateY = useTransform(springX, [-0.5, 0.5], [-7, 7]);
-  const rotateX = useTransform(springY, [-0.5, 0.5], [7, -7]);
-
-  useEffect(() => {
-    const onScroll = () => {
-      scrollingRef.current = true;
-      mouseX.set(0);
-      mouseY.set(0);
-      clearTimeout(scrollResetRef.current);
-      scrollResetRef.current = window.setTimeout(() => {
-        scrollingRef.current = false;
-      }, 160);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      clearTimeout(scrollResetRef.current);
-    };
-  }, [mouseX, mouseY]);
-
-  const handleStageMove = (e) => {
-    if (scrollingRef.current) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    mouseX.set(px - 0.5);
-    mouseY.set(py - 0.5);
-    if (stageRef.current) {
-      stageRef.current.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
-      stageRef.current.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
-    }
-  };
-
-  const resetStageTilt = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
+  const navigate = useNavigate();
+  const { theme, themes, isTransitioning, setTheme } = useTheme();
 
   const handleCopyEmail = async () => {
     try {
@@ -84,6 +62,38 @@ const Hero = () => {
       window.location.href = `mailto:${profile.email}`;
     }
   };
+
+  const handleRadioKeyDown = (e) => {
+    const idx = themes.findIndex((t) => t.id === theme);
+    if (idx === -1) return;
+
+    let nextIdx = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      nextIdx = (idx + 1) % themes.length;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      nextIdx = (idx - 1 + themes.length) % themes.length;
+    } else if (e.key === 'Home') {
+      nextIdx = 0;
+    } else if (e.key === 'End') {
+      nextIdx = themes.length - 1;
+    }
+
+    if (nextIdx >= 0) {
+      e.preventDefault();
+      const targetTheme = themes[nextIdx];
+      setTheme(targetTheme.id);
+      const nextInput = e.currentTarget.querySelector(`input[value="${targetTheme.id}"]`);
+      if (nextInput instanceof HTMLElement) nextInput.focus();
+    }
+  };
+
+  const fallbackEl = (
+    <CameraFallback
+      theme={theme}
+      onSelectTheme={setTheme}
+      isTransitioning={isTransitioning}
+    />
+  );
 
   return (
     <section className="hero" id="top">
@@ -172,7 +182,7 @@ const Hero = () => {
             </div>
           </motion.div>
 
-          {/* 3D Hover Telemetry Strip */}
+          {/* Telemetry Strip */}
           <motion.div
             className="hero__metrics"
             initial={{ opacity: 0, y: 16 }}
@@ -194,77 +204,47 @@ const Hero = () => {
           </motion.div>
         </div>
 
-        {/* Right Sculpted 3D Cinema / Neural Stage */}
+        {/* Right Procedural 3D Digital Camera + Top Mode Dial */}
         <motion.div
           className="hero__right"
-          initial={{ opacity: 0, clipPath: 'inset(8% 8% 8% 8% round 26px)' }}
-          animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 26px)' }}
-          transition={{ duration: 0.85, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          style={{ perspective: 1100 }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="hero-stage-wrap">
-            <motion.div
-              ref={stageRef}
-              className="hero-stage"
-              style={{ rotateX, rotateY }}
-              onMouseMove={handleStageMove}
-              onMouseLeave={resetStageTilt}
-            >
-              <img
-                src="/desk_background.png"
-                alt="Yuvraj Chaudhari silhouette portrait"
-                className={`hero-stage__img ${visualMode === 'neural' ? 'hero-stage__img--hidden' : ''}`}
-              />
-              <img
-                src="/hero-art.png"
-                alt="Yuvraj Chaudhari wireframe particle visualization"
-                className={`hero-stage__img hero-stage__img--neural ${visualMode === 'neural' ? 'hero-stage__img--visible' : ''}`}
-              />
-              <div className="hero-stage__scrim" aria-hidden="true" />
-              <div className="hero-stage__glare" aria-hidden="true" />
-
-              <span className="hero-stage__tick hero-stage__tick--tl" aria-hidden="true" />
-              <span className="hero-stage__tick hero-stage__tick--tr" aria-hidden="true" />
-              <span className="hero-stage__tick hero-stage__tick--bl" aria-hidden="true" />
-              <span className="hero-stage__tick hero-stage__tick--br" aria-hidden="true" />
-
-              <div className="hero-stage__hud">
-                <div className="hero-stage__top">
-                  <span className="hero-stage__cam">
-                    <i /> {visualMode === 'cinema' ? 'CAM_01 // STUDIO' : 'MESH_02 // NEURAL'}
-                  </span>
-
-                  <div className="hero-stage__switcher" role="group" aria-label="Hero visual mode">
-                    <button
-                      type="button"
-                      className={visualMode === 'cinema' ? 'is-active' : ''}
-                      onClick={() => setVisualMode('cinema')}
-                    >
-                      <FiVideo size={12} /> Silhouette
-                    </button>
-                    <button
-                      type="button"
-                      className={visualMode === 'neural' ? 'is-active' : ''}
-                      onClick={() => setVisualMode('neural')}
-                    >
-                      <FiCpu size={12} /> Mesh
-                    </button>
-                  </div>
-                </div>
-
-                <div className="hero-stage__bottom">
-                  <div>
-                    <span className="hero-stage__script">Crafted for real-world impact</span>
-                    <h2 className="hero-stage__caption">Engineer &amp; Filmmaker</h2>
-                  </div>
-                  <Link to="/#about" className="hero-stage__link slot-trigger">
-                    <SlotText light>About</SlotText>
-                    <FiArrowRight size={14} />
-                  </Link>
-                </div>
-              </div>
-            </motion.div>
+          {/* Visually hidden accessible Mode Dial radiogroup synced with 3D dial & keyboard */}
+          <div
+            id="camera-mode-radiogroup"
+            className="hero-dial-a11y"
+            role="radiogroup"
+            aria-label="Camera Mode Dial Theme Selector"
+            onKeyDown={handleRadioKeyDown}
+          >
+            {themes.map((item) => (
+              <label key={item.id} className="hero-dial-a11y__option">
+                <input
+                  type="radio"
+                  name="camera-mode-dial"
+                  value={item.id}
+                  checked={theme === item.id}
+                  disabled={isTransitioning}
+                  onChange={() => setTheme(item.id)}
+                />
+                <span>
+                  {item.shortCode} · {item.name}
+                </span>
+              </label>
+            ))}
           </div>
+
+          <CameraErrorBoundary fallback={fallbackEl}>
+            <Suspense fallback={fallbackEl}>
+              <LazyCameraScene
+                onNavigateAbout={() => navigate('/#about')}
+                onNavigateProjects={() => navigate('/#projects')}
+                onOpenPalette={onOpenPalette}
+              />
+            </Suspense>
+          </CameraErrorBoundary>
         </motion.div>
       </div>
     </section>

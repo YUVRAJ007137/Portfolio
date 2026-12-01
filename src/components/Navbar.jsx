@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FiArrowUpRight, FiCommand } from 'react-icons/fi';
+import { FiArrowUpRight, FiCommand, FiVolume2, FiVolumeX } from 'react-icons/fi';
 import { profile } from '../data/portfolioData';
-import { themes } from '../data/themes';
+import { getThemeById, themes } from '../data/themes';
+import { useSound } from '../context/SoundContext';
 import SlotText from './SlotText';
-import ThemeSelector from './ThemeSelector';
 import './Navbar.css';
 
 const Navbar = ({ onOpenPalette, theme, onSelectTheme }) => {
@@ -12,6 +12,7 @@ const Navbar = ({ onOpenPalette, theme, onSelectTheme }) => {
   const [activeSection, setActiveSection] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const { bgmPlaying, bgmStatus, sfxEnabled, toggleBgm, toggleSfx } = useSound();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -67,6 +68,23 @@ const Navbar = ({ onOpenPalette, theme, onSelectTheme }) => {
     return location.pathname === '/' && activeSection === match;
   };
 
+  const activeTheme = getThemeById(theme);
+
+  const focusCameraDial = () => {
+    const dialRadio = document.querySelector('#camera-mode-radiogroup input:checked');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (dialRadio instanceof HTMLElement) {
+      dialRadio.focus({ preventScroll: true });
+    }
+  };
+
+  const bgmLabel =
+    bgmStatus === 'playing'
+      ? 'Ambient BGM playing — click to pause'
+      : bgmStatus === 'standby'
+        ? 'Ambient BGM ready — click to play'
+        : 'Ambient BGM muted — click to play';
+
   return (
     <>
       <header className={`nav-bar ${scrolled ? 'nav-bar--scrolled' : ''}`}>
@@ -95,7 +113,55 @@ const Navbar = ({ onOpenPalette, theme, onSelectTheme }) => {
           </nav>
 
           <div className="nav-actions">
-            <ThemeSelector theme={theme} onSelectTheme={onSelectTheme} />
+            <div className="nav-audio-group" role="group" aria-label="Portfolio audio controls">
+              <button
+                type="button"
+                data-bgm-toggle
+                data-bgm-state={bgmStatus}
+                className={`nav-audio-btn ${bgmPlaying ? 'is-playing' : ''} ${bgmStatus === 'muted' ? 'is-muted' : ''}`}
+                onClick={toggleBgm}
+                aria-pressed={bgmPlaying}
+                aria-label={bgmLabel}
+                title={bgmLabel}
+              >
+                <span className="nav-audio-eq" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span>BGM</span>
+              </button>
+
+              <span className="nav-audio-divider" aria-hidden="true" />
+
+              <button
+                type="button"
+                data-sfx-state={sfxEnabled ? 'on' : 'off'}
+                className={`nav-sfx-btn ${sfxEnabled ? 'is-active' : ''}`}
+                onClick={toggleSfx}
+                aria-pressed={sfxEnabled}
+                aria-label={sfxEnabled ? 'Camera click SFX on — click to mute' : 'Camera click SFX muted — click to enable'}
+                title={sfxEnabled ? 'Camera SFX On' : 'Camera SFX Muted'}
+              >
+                {sfxEnabled ? <FiVolume2 size={13} aria-hidden="true" /> : <FiVolumeX size={13} aria-hidden="true" />}
+                <span className="nav-sfx-btn__label">SFX</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              className="nav-theme-badge"
+              onClick={focusCameraDial}
+              title={`Active theme: ${activeTheme.name} — controlled on the hero 3D camera dial`}
+              aria-label={`Active theme ${activeTheme.name}. Jump to camera mode dial`}
+            >
+              <span
+                className="nav-theme-badge__dot"
+                style={{ backgroundColor: activeTheme.tokens.accent }}
+                aria-hidden="true"
+              />
+              <span>{activeTheme.shortCode} · {activeTheme.name}</span>
+            </button>
 
             <button
               type="button"
@@ -115,7 +181,37 @@ const Navbar = ({ onOpenPalette, theme, onSelectTheme }) => {
           </div>
 
           <div className="nav-mobile-controls">
-            <ThemeSelector theme={theme} onSelectTheme={onSelectTheme} compact />
+            <button
+              type="button"
+              data-bgm-toggle
+              data-bgm-state={bgmStatus}
+              className={`nav-mobile-audio ${bgmPlaying ? 'is-playing' : ''} ${bgmStatus === 'muted' ? 'is-muted' : ''}`}
+              onClick={toggleBgm}
+              aria-pressed={bgmPlaying}
+              aria-label={bgmLabel}
+              title={bgmLabel}
+            >
+              <span className="nav-audio-eq" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="nav-theme-badge nav-theme-badge--compact"
+              onClick={focusCameraDial}
+              aria-label={`Active theme ${activeTheme.name}. Jump to camera mode dial`}
+              title={`Theme: ${activeTheme.name}`}
+            >
+              <span
+                className="nav-theme-badge__dot"
+                style={{ backgroundColor: activeTheme.tokens.accent }}
+                aria-hidden="true"
+              />
+              <span>{activeTheme.shortCode}</span>
+            </button>
 
             <button
               type="button"
@@ -165,7 +261,7 @@ const Navbar = ({ onOpenPalette, theme, onSelectTheme }) => {
           </Link>
 
           <div className="mobile-drawer__themes">
-            <span className="mobile-drawer__themes-label">Theme</span>
+            <span className="mobile-drawer__themes-label">Theme &amp; Studio Audio</span>
             <div className="mobile-drawer__themes-grid">
               {themes.map((t) => (
                 <button
@@ -178,6 +274,33 @@ const Navbar = ({ onOpenPalette, theme, onSelectTheme }) => {
                   <span>{t.name}</span>
                 </button>
               ))}
+            </div>
+
+            <div className="mobile-drawer__audio-row">
+              <button
+                type="button"
+                data-bgm-toggle
+                className={`mobile-theme-chip ${bgmPlaying ? 'is-active' : ''}`}
+                onClick={toggleBgm}
+                aria-pressed={bgmPlaying}
+              >
+                <span className={`nav-audio-eq nav-audio-eq--sm ${bgmPlaying ? 'is-playing' : ''}`} aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span>BGM: {bgmStatus === 'playing' ? 'On' : bgmStatus === 'standby' ? 'Ready' : 'Off'}</span>
+              </button>
+
+              <button
+                type="button"
+                className={`mobile-theme-chip ${sfxEnabled ? 'is-active' : ''}`}
+                onClick={toggleSfx}
+                aria-pressed={sfxEnabled}
+              >
+                {sfxEnabled ? <FiVolume2 size={12} aria-hidden="true" /> : <FiVolumeX size={12} aria-hidden="true" />}
+                <span>Camera SFX: {sfxEnabled ? 'On' : 'Off'}</span>
+              </button>
             </div>
           </div>
 

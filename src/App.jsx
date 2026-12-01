@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import InteractiveGrid from './components/InteractiveGrid';
@@ -6,9 +6,11 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CommandPalette from './components/CommandPalette';
 import ProjectDrawer from './components/ProjectDrawer';
+import ThemeWipe from './components/ThemeWipe';
 import Home from './pages/Home';
 import Blog from './pages/Blog';
-import { DEFAULT_THEME_ID, themes } from './data/themes';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
+import { SoundProvider } from './context/SoundContext';
 import {
   SHOWCASE_DURATION_SEC,
   computeShowcaseStops,
@@ -53,28 +55,13 @@ const ScrollHandler = ({ lenisRef }) => {
   return null;
 };
 
-const THEME_STORAGE_KEY = 'yc_theme_v2';
-
-const resolveInitialTheme = () => {
-  const saved = localStorage.getItem(THEME_STORAGE_KEY);
-  if (saved === 'dark') return DEFAULT_THEME_ID;
-  if (saved === 'light') return 'alabaster';
-  if (saved && themes.some((t) => t.id === saved)) return saved;
-  return DEFAULT_THEME_ID;
-};
-
-function App() {
+function AppShell() {
   const lenisRef = useRef(null);
   const lastWheelTimeRef = useRef(performance.now());
   const keyLockUntilRef = useRef(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [theme, setTheme] = useState(resolveInitialTheme);
-
-  useLayoutEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
-  }, [theme]);
+  const { theme, setTheme } = useTheme();
 
   // Silky velocity-capped Lenis scroll so rapid flicks glide at a steady showcase pace
   useEffect(() => {
@@ -98,7 +85,7 @@ function App() {
         const targetEl = data.event.target instanceof HTMLElement ? data.event.target : null;
         if (
           targetEl?.closest(
-            '[data-lenis-prevent], .cmd-backdrop, .drawer-backdrop, .theater-backdrop, .theme-sel__menu, .mobile-drawer'
+            '[data-lenis-prevent], .cmd-backdrop, .drawer-backdrop, .theater-backdrop, .mobile-drawer'
           )
         ) {
           return true;
@@ -191,6 +178,7 @@ function App() {
       <ScrollHandler lenisRef={lenisRef} />
       <InteractiveGrid theme={theme} />
       <div className="noise-overlay" aria-hidden="true" />
+      <ThemeWipe />
 
       <Navbar
         onOpenPalette={() => setPaletteOpen(true)}
@@ -199,7 +187,15 @@ function App() {
       />
 
       <Routes>
-        <Route path="/" element={<Home onSelectProject={setSelectedProject} />} />
+        <Route
+          path="/"
+          element={
+            <Home
+              onSelectProject={setSelectedProject}
+              onOpenPalette={() => setPaletteOpen(true)}
+            />
+          }
+        />
         <Route path="/blog" element={<Blog onSelectProject={setSelectedProject} />} />
       </Routes>
 
@@ -218,6 +214,16 @@ function App() {
         onClose={() => setSelectedProject(null)}
       />
     </BrowserRouter>
+  );
+}
+
+function App() {
+  return (
+    <SoundProvider>
+      <ThemeProvider>
+        <AppShell />
+      </ThemeProvider>
+    </SoundProvider>
   );
 }
 

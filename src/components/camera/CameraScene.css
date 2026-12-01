@@ -1,0 +1,453 @@
+/* ─── PROCEDURAL 3D REAR CAMERA STAGE & FALLBACK ─── */
+.camera-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.85;
+  min-height: 360px;
+  max-height: 525px;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Soft circular studio rim aura behind camera with zero rectangular boundary */
+.camera-stage__backlight {
+  position: absolute;
+  inset: -12% -8% 4% -8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--stage-accent, var(--accent)) 0%,
+    rgba(var(--accent-rgb), 0.14) 48%,
+    transparent 82%
+  );
+  opacity: 0.38;
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.4s ease;
+}
+
+.camera-stage__canvas-wrap {
+  position: relative;
+  flex: 1;
+  width: calc(100% + 84px);
+  margin: -22px 0 -6px -34px;
+  min-height: 320px;
+  z-index: 2;
+}
+
+.camera-stage__canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: pan-y;
+}
+
+/* Bottom Hardware Telemetry Bar & Quick Detents */
+.camera-stage__bar {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 2px 4px 0;
+}
+
+.camera-stage__dial-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.camera-stage__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-glow);
+  flex-shrink: 0;
+}
+
+.camera-stage__dial-hint small {
+  color: var(--text-secondary);
+  font-size: 10px;
+  padding-left: 6px;
+  border-left: 1px solid var(--border);
+}
+
+.camera-stage__quick-modes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.camera-stage__mode-chip {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.camera-stage__mode-chip:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.camera-stage__mode-chip.is-active {
+  background: var(--chip-accent);
+  color: #ffffff;
+  box-shadow: 0 0 10px var(--chip-accent);
+}
+
+/* ─── NO-WEBGL 2D REAR-VIEW CAMERA FALLBACK ─── */
+.cam-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #1b1e25 0%, #101216 100%);
+  border: 1px solid var(--border-strong);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.52),
+    0 0 42px rgba(var(--accent-rgb), 0.2);
+}
+
+.cam-fallback__evf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 8px;
+}
+
+.cam-fallback__menu,
+.cam-fallback__afon,
+.cam-fallback__fn-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #232730;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.cam-fallback__evf {
+  position: relative;
+  width: 108px;
+  height: 44px;
+  border-radius: 12px;
+  background: #14161c;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cam-fallback__shoe {
+  position: absolute;
+  top: -6px;
+  width: 44px;
+  height: 6px;
+  border-radius: 3px;
+  background: #94a3b8;
+}
+
+.cam-fallback__eyecup {
+  width: 58px;
+  height: 28px;
+  border-radius: 8px;
+  background: #060709;
+  border: 3px solid #262932;
+}
+
+.cam-fallback__top-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cam-fallback__top-dial {
+  width: 34px;
+  height: 16px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(90deg, #3f4552 0 2px, #191c22 2px 4px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.cam-fallback__rear-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 124px;
+  gap: 12px;
+  min-height: 250px;
+}
+
+.cam-fallback__lcd {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 3px solid #090a0d;
+  background: #07080a;
+}
+
+.cam-fallback__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.cam-fallback__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 8, 10, 0.56) 0%, rgba(7, 8, 10, 0.1) 44%, rgba(7, 8, 10, 0.92) 100%);
+}
+
+.cam-fallback__hud {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cam-lcd__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cam-lcd__cam-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #f8fafc;
+}
+
+.cam-lcd__rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #fca5a5;
+  font-weight: 700;
+}
+
+.cam-lcd__rec i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+}
+
+.cam-lcd__switch {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(7, 8, 10, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.cam-lcd__switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: #cbd5e1;
+}
+
+.cam-lcd__switch button.is-active {
+  background: var(--cam-accent, var(--accent));
+  color: var(--accent-on);
+  font-weight: 700;
+}
+
+.cam-lcd__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cam-lcd__script {
+  display: block;
+  font-family: var(--font-script);
+  font-size: 20px;
+  line-height: 1;
+  color: var(--cam-accent-2, var(--accent-bright));
+}
+
+.cam-lcd__caption {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
+.cam-lcd__iso {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(248, 250, 252, 0.88);
+}
+
+.cam-lcd__about {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Right Grip + 2D Wheel Column */
+.cam-fallback__grip-col {
+  border-radius: 16px;
+  background: radial-gradient(circle, #181a20 0%, #0d0f13 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cam-fallback__wheel-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #111318;
+  border: 2px solid #2e3440;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cam-fallback__wheel-ring {
+  position: absolute;
+  inset: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px;
+}
+
+.cam-fallback__detent {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1f232b;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.cam-fallback__detent.is-active {
+  background: var(--detent-accent);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.cam-fallback__wheel-fn {
+  position: relative;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #0a0b0e;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.cam-fallback__bottom-btns {
+  display: inline-flex;
+  gap: 10px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+@media (max-width: 980px) {
+  .camera-stage {
+    min-height: 360px;
+    max-height: 460px;
+  }
+
+  .camera-stage__canvas-wrap {
+    width: calc(100% + 24px);
+    margin: -10px 0 0 -12px;
+  }
+
+  .camera-stage__dial-hint small {
+    display: none;
+  }
+
+  /* Ensure 44px minimum touch target on mobile wheel mode chips */
+  .camera-stage__mode-chip {
+    min-width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cam-fallback__rear-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .camera-stage__mode-chip {
+    min-width: 44px;
+    height: 44px;
+    font-size: 12px;
+  }
+}

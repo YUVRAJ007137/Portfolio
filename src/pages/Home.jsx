@@ -9,10 +9,10 @@ import AboutStatement from '../components/AboutStatement';
 import GitHubStats from '../components/GitHubStats';
 import Contact from '../components/Contact';
 
-const Home = ({ onSelectProject }) => {
+const Home = ({ onSelectProject, onOpenPalette }) => {
   return (
     <main id="main-content">
-      <Hero />
+      <Hero onOpenPalette={onOpenPalette} />
       <StatsTicker />
       <ProjectsTerminal onSelectProject={onSelectProject} />
       <ExperienceTimeline />

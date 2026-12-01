@@ -11,6 +11,23 @@
     <meta name="keywords" content="Yuvraj Chaudhari, full-stack developer, AI engineer, React, Next.js, TypeScript, Python, OpenCV, portfolio" />
     <meta name="author" content="Yuvraj Chaudhari" />
     <meta name="theme-color" content="#000000" />
+    <script>
+      (function () {
+        var COLORS = { copper: '#000000', emerald: '#07080a', cobalt: '#050811', amber: '#090806', violet: '#08060f', alabaster: '#f6f7f6' };
+        var ALIAS = { dark: 'copper', light: 'alabaster', daylight: 'alabaster', 'carbon-gold': 'amber', ultraviolet: 'violet' };
+        try {
+          var saved = localStorage.getItem('yc_theme_v2');
+          var next = saved && ALIAS[saved] ? ALIAS[saved] : saved;
+          if (!next || !COLORS[next]) {
+            var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+            next = prefersLight ? 'alabaster' : 'copper';
+          }
+          document.documentElement.setAttribute('data-theme', next);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', COLORS[next]);
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Open Graph Tags -->
     <meta property="og:type" content="website" />

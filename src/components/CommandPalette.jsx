@@ -8,11 +8,15 @@ import {
   FiDroplet,
   FiExternalLink,
   FiFileText,
+  FiMusic,
   FiSearch,
+  FiVolume2,
+  FiVolumeX,
   FiX,
 } from 'react-icons/fi';
 import { profile, projects } from '../data/portfolioData';
 import { themes } from '../data/themes';
+import { useSound } from '../context/SoundContext';
 import './CommandPalette.css';
 
 const CommandPalette = ({ isOpen, onClose, onSelectProject, theme, onSelectTheme }) => {
@@ -20,6 +24,7 @@ const CommandPalette = ({ isOpen, onClose, onSelectProject, theme, onSelectTheme
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
   const navigate = useNavigate();
+  const { bgmStatus, sfxEnabled, toggleBgm, toggleSfx, playButtonClick } = useSound();
 
   const commands = useMemo(() => {
     const navItems = [
@@ -44,11 +49,37 @@ const CommandPalette = ({ isOpen, onClose, onSelectProject, theme, onSelectTheme
     const themeItems = themes.map((t) => ({
       id: `theme-${t.id}`,
       group: 'Themes',
-      label: `Theme: ${t.name}${t.id === theme ? ' (Active)' : ''}`,
-      hint: t.mood,
+      label: `[${t.shortCode}] Theme: ${t.name}${t.id === theme ? ' (Active)' : ''}`,
+      hint: `${t.mood} · ${t.hudExposure}`,
       icon: 'theme',
       action: () => onSelectTheme(t.id),
     }));
+
+    const audioItems = [
+      {
+        id: 'toggle-bgm',
+        group: 'Audio',
+        label:
+          bgmStatus === 'playing'
+            ? 'Ambient Studio BGM: Playing (Pause)'
+            : bgmStatus === 'standby'
+              ? 'Ambient Studio BGM: Ready (Play)'
+              : 'Ambient Studio BGM: Muted (Play)',
+        hint: 'Background Music',
+        icon: 'music',
+        keepOpen: true,
+        action: () => toggleBgm(),
+      },
+      {
+        id: 'toggle-sfx',
+        group: 'Audio',
+        label: `Camera Click SFX: ${sfxEnabled ? 'On (Mute)' : 'Muted (Enable)'}`,
+        hint: 'Shutter & Dial',
+        icon: sfxEnabled ? 'volume-on' : 'volume-off',
+        keepOpen: true,
+        action: () => toggleSfx(),
+      },
+    ];
 
     const quickActions = [
       {
@@ -59,6 +90,7 @@ const CommandPalette = ({ isOpen, onClose, onSelectProject, theme, onSelectTheme
         icon: copied ? 'check' : 'copy',
         keepOpen: true,
         action: async () => {
+          playButtonClick();
           await navigator.clipboard?.writeText(profile.email);
           setCopied(true);
           setTimeout(() => setCopied(false), 1800);
@@ -82,8 +114,8 @@ const CommandPalette = ({ isOpen, onClose, onSelectProject, theme, onSelectTheme
       },
     ];
 
-    return [...navItems, ...projectItems, ...themeItems, ...quickActions];
-  }, [copied, navigate, onSelectProject, onSelectTheme, theme]);
+    return [...navItems, ...projectItems, ...themeItems, ...audioItems, ...quickActions];
+  }, [bgmStatus, copied, navigate, onSelectProject, onSelectTheme, playButtonClick, sfxEnabled, theme, toggleBgm, toggleSfx]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -139,6 +171,12 @@ const CommandPalette = ({ isOpen, onClose, onSelectProject, theme, onSelectTheme
         return <FiCheck size={15} />;
       case 'theme':
         return <FiDroplet size={15} />;
+      case 'music':
+        return <FiMusic size={15} />;
+      case 'volume-on':
+        return <FiVolume2 size={15} />;
+      case 'volume-off':
+        return <FiVolumeX size={15} />;
       case 'external':
         return <FiExternalLink size={15} />;
       default:
