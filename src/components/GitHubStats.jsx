@@ -1,93 +1,168 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
+import { FiArrowUpRight, FiFolder, FiGitBranch, FiStar, FiUsers } from 'react-icons/fi';
+import { profile } from '../data/portfolioData';
+import { Tilt3DCard } from './MotionPrimitives';
 import './GitHubStats.css';
 
-const GitHubStats = ({ username = 'YUVRAJ007137' }) => {
-  const [stats, setStats] = useState({
-    repositories: 0,
-    followers: 0,
-    following: 0,
-    publicRepos: 0,
-    loading: true,
-    error: null,
-  });
+const CACHE_KEY = 'yc_github_cache_v1';
+const CACHE_TTL = 30 * 60 * 1000;
+
+const FALLBACK_STATS = {
+  repositories: 18,
+  followers: 12,
+  following: 15,
+  topLanguages: ['TypeScript', 'Python', 'JavaScript', 'CSS'],
+};
+
+const CountUpNumber = ({ target, active }) => {
+  const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    const fetchGitHubStats = async () => {
+    if (!active) return;
+    let frame = 0;
+    const duration = 700;
+    const start = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(target * eased));
+      if (progress < 1) frame = requestAnimationFrame(step);
+    };
+
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [active, target]);
+
+  return <>{display}</>;
+};
+
+const GitHubStats = ({ username = profile.githubUsername }) => {
+  const [stats, setStats] = useState({ ...FALLBACK_STATS, loading: true, live: false });
+  const cardRef = useRef(null);
+  const inView = useInView(cardRef, { once: true, margin: '-60px' });
+
+  useEffect(() => {
+    let active = true;
+
+    const loadStats = async () => {
       try {
-        const response = await fetch(`https://api.github.com/users/${username}`);
-        if (!response.ok) throw new Error('Failed to fetch');
-        
-        const data = await response.json();
-        setStats({
-          repositories: data.public_repos,
-          followers: data.followers,
-          following: data.following,
-          publicRepos: data.public_repos,
-          loading: false,
-          error: null,
-        });
-      } catch (err) {
-        setStats(prev => ({
-          ...prev,
-          loading: false,
-          error: 'Failed to load stats',
-        }));
+        const cachedRaw = localStorage.getItem(CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (Date.now() - cached.ts < CACHE_TTL && active) {
+            setStats({ ...cached.data, loading: false, live: true });
+            return;
+          }
+        }
+
+        const [userRes, reposRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${username}`),
+          fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=10`),
+        ]);
+
+        if (!userRes.ok) throw new Error('GitHub user API limit');
+        const userData = await userRes.json();
+
+        let topLanguages = FALLBACK_STATS.topLanguages;
+        if (reposRes.ok) {
+          const reposData = await reposRes.json();
+          const langs = Array.from(
+            new Set(reposData.map((r) => r.language).filter(Boolean))
+          ).slice(0, 5);
+          if (langs.length > 0) topLanguages = langs;
+        }
+
+        const nextData = {
+          repositories: userData.public_repos ?? FALLBACK_STATS.repositories,
+          followers: userData.followers ?? FALLBACK_STATS.followers,
+          following: userData.following ?? FALLBACK_STATS.following,
+          topLanguages,
+        };
+
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: nextData }));
+        if (active) setStats({ ...nextData, loading: false, live: true });
+      } catch {
+        if (active) setStats({ ...FALLBACK_STATS, loading: false, live: false });
       }
     };
 
-    fetchGitHubStats();
+    loadStats();
+    return () => {
+      active = false;
+    };
   }, [username]);
 
-  if (stats.error) {
-    return null; // Silent fail
-  }
-
-  const statItems = [
-    { label: 'Repositories', value: stats.repositories, icon: '📦' },
-    { label: 'Followers', value: stats.followers, icon: '👥' },
-    { label: 'Following', value: stats.following, icon: '🔗' },
+  const metrics = [
+    { label: 'Public Repos', value: stats.repositories, icon: <FiFolder size={16} /> },
+    { label: 'Followers', value: stats.followers, icon: <FiUsers size={16} /> },
+    { label: 'Following', value: stats.following, icon: <FiGitBranch size={16} /> },
   ];
 
   return (
-    <section className="github-stats-section">
-      <div className="github-stats__inner">
-    <motion.div
-      className="github-stats"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-    >
-      <a href={`https://github.com/${username}`} className="github-stats__container" target="_blank" rel="noopener noreferrer">
-        <div className="github-stats__header">
-          <svg className="github-stats__icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-          </svg>
-          <span className="github-stats__title">GitHub Stats</span>
+    <section className="gh-section" aria-label="GitHub engineering activity" ref={cardRef}>
+      <Tilt3DCard
+        as="a"
+        maxTilt={2.5}
+        floatDistance={3}
+        href={`https://github.com/${username}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="gh-card"
+        initial={{ opacity: 0, y: 24, scale: 0.98 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div className="gh-card__head">
+          <div className="gh-card__brand">
+            <span className="gh-card__dot" aria-hidden="true" />
+            <span className="gh-card__handle">github.com/{username}</span>
+            <span className="gh-card__status">
+              {stats.loading ? 'Syncing…' : stats.live ? 'Live API' : 'Cached Snapshot'}
+            </span>
+          </div>
+          <span className="gh-card__open">
+            Profile <FiArrowUpRight size={14} />
+          </span>
         </div>
-        
-        <div className="github-stats__grid">
-          {statItems.map((item, idx) => (
-            <motion.div
-              key={item.label}
-              className="github-stats__item"
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
-            >
-              <span className="github-stats__icon-emoji">{item.icon}</span>
+
+        <div className="gh-card__grid">
+          {metrics.map((m, mIdx) => (
+            <div key={m.label} className="gh-metric live-hover-pill" style={{ '--pill-delay': `${mIdx * 0.45}s` }}>
+              <span className="gh-metric__icon">{m.icon}</span>
               <div>
-                <span className="github-stats__value">{stats.loading ? '-' : item.value}</span>
-                <span className="github-stats__label">{item.label}</span>
+                <strong className="gh-metric__val">
+                  <CountUpNumber target={m.value} active={inView} />
+                </strong>
+                <span className="gh-metric__lbl">{m.label}</span>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
-      </a>
-    </motion.div>
-      </div>
+
+        <div className="gh-card__langs">
+          <span className="gh-card__langs-label">
+            <FiStar size={12} /> Active Languages:
+          </span>
+          <div className="gh-card__lang-list">
+            {stats.topLanguages.map((lang, i) => (
+              <motion.span
+                key={lang}
+                className="gh-card__lang live-hover-pill"
+                style={{ '--pill-delay': `${i * 0.35}s` }}
+                initial={{ opacity: 0, scale: 0.85 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: 0.2 + i * 0.05 }}
+              >
+                {lang}
+              </motion.span>
+            ))}
+          </div>
+        </div>
+      </Tilt3DCard>
     </section>
   );
 };

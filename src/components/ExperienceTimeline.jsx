@@ -1,76 +1,67 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { experiences } from '../data/portfolioData';
+import ViewfinderBox from './ViewfinderBox';
+import { LivingHeading, Tilt3DCard } from './MotionPrimitives';
 import './ExperienceTimeline.css';
-
-const experiences = [
-  {
-    year: "Jul 2024 — Nov 2024",
-    company: "E-Cell, IIT Bombay",
-    role: "Campus Ambassador (Internship)",
-    tags: ["Communication", "Marketing Strategy"],
-    note: "Remote • Mumbai, Maharashtra, India"
-  },
-  {
-    year: "May 2024 — Sep 2024",
-    company: "Mountreach Solution Pvt. Ltd.",
-    role: "Android Developer (Internship)",
-    tags: ["Mobile App Development", "Android Studio"],
-    note: "Hybrid • Amravati, Maharashtra, India"
-  }
-];
 
 const ExperienceTimeline = () => {
   return (
-    <motion.section 
-      className="experience" 
-      id="work"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, margin: "-100px" }}
-    >
-      <div className="experience__inner">
-      <motion.div 
-        className="experience__header"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        <span className="section-num">01</span>
-        <h2 className="section-title">Experience</h2>
-        <p className="section-sub">Where I've been building things</p>
-      </motion.div>
+    <section className="trajectory-section" id="work">
+      <div className="trajectory-inner">
+        <motion.div
+          className="trajectory-aside"
+          initial={{ opacity: 0, x: -32 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <ViewfinderBox compact>03 // EXPERIENCE</ViewfinderBox>
+          <LivingHeading as="h2" className="section-title trajectory-title">
+            Where I&apos;ve Built
+          </LivingHeading>
+          <p className="section-sub">
+            Hands-on engineering internships and technical leadership across mobile development and campus innovation.
+          </p>
+        </motion.div>
 
-      <div className="experience__grid">
-        {experiences.map((exp, index) => (
-          <motion.div
-            key={index}
-            className="exp-card"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, delay: index * 0.15 }}
-          >
-            <div className="exp-card__top">
-              <span className="exp-card__year">{exp.year}</span>
-              <div className="exp-card__dot" />
-            </div>
-            <h3 className="exp-card__company">{exp.company}</h3>
-            <p className="exp-card__role">{exp.role}</p>
-            {exp.note && <p className="exp-card__note">{exp.note}</p>}
-            {exp.tags && (
-              <div className="exp-card__tags">
-                {exp.tags.map((tag, i) => (
-                  <span key={i} className="exp-card__tag">{tag}</span>
+        <div className="trajectory-cards" style={{ perspective: 950 }}>
+          {experiences.map((exp, idx) => (
+            <Tilt3DCard
+              key={exp.company}
+              as="article"
+              maxTilt={3.5}
+              floatDelay={idx * 0.9}
+              floatDistance={3.5}
+              className="trajectory-card"
+              initial={{ opacity: 0, y: 36, rotateX: 12 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.65, delay: idx * 0.14, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="trajectory-card__top">
+                <span className="trajectory-card__year">{exp.year}</span>
+                <span className="trajectory-card__loc">{exp.location}</span>
+              </div>
+              <h3 className="trajectory-card__title">{exp.company}</h3>
+              <p className="trajectory-card__role">{exp.role}</p>
+              <p className="trajectory-card__summary">{exp.summary}</p>
+              <div className="trajectory-card__tags">
+                {exp.tags.map((tag, tIdx) => (
+                  <span
+                    key={tag}
+                    className="trajectory-card__tag live-hover-pill"
+                    style={{ '--pill-delay': `${tIdx * 0.35}s` }}
+                  >
+                    {tag}
+                  </span>
                 ))}
               </div>
-            )}
-            <div className="exp-card__glow" />
-          </motion.div>
-        ))}
+            </Tilt3DCard>
+          ))}
+        </div>
       </div>
-      </div>
-    </motion.section>
+    </section>
   );
 };
 

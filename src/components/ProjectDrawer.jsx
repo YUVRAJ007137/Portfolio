@@ -1,0 +1,131 @@
+import React, { useEffect } from 'react';
+import { FiArrowUpRight, FiClock, FiCpu, FiGithub, FiLayers, FiX } from 'react-icons/fi';
+import ProjectMockup from './ProjectMockup';
+import SlotText from './SlotText';
+import './ProjectDrawer.css';
+
+const ProjectDrawer = ({ project, onClose }) => {
+  useEffect(() => {
+    if (!project) return;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [project, onClose]);
+
+  if (!project) return null;
+
+  return (
+    <div className="drawer-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label={project.name}>
+      <aside className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="drawer-header">
+          <div className="drawer-header__meta">
+            <span className="drawer-badge">{project.category}</span>
+            <span className="drawer-metric">{project.metric}</span>
+          </div>
+          <button type="button" className="drawer-close" onClick={onClose} aria-label="Close case study">
+            <FiX size={18} />
+          </button>
+        </div>
+
+        <div className="drawer-content">
+          <h2 className="drawer-title">{project.name}</h2>
+          <p className="drawer-lead">{project.description}</p>
+
+          {project.mockupType && (
+            <div className="drawer-mockup">
+              <ProjectMockup type={project.mockupType} />
+            </div>
+          )}
+
+          <div className="drawer-stats">
+            <div className="drawer-stat">
+              <FiClock size={15} />
+              <div>
+                <small>Build Time</small>
+                <strong>{project.builtIn}</strong>
+              </div>
+            </div>
+            <div className="drawer-stat">
+              <FiCpu size={15} />
+              <div>
+                <small>Primary Focus</small>
+                <strong>{project.shortTag}</strong>
+              </div>
+            </div>
+            <div className="drawer-stat">
+              <FiLayers size={15} />
+              <div>
+                <small>Stack Size</small>
+                <strong>{project.stack.length} Technologies</strong>
+              </div>
+            </div>
+          </div>
+
+          <div className="drawer-block">
+            <h3>Problem &amp; Context</h3>
+            <p>{project.problem}</p>
+          </div>
+
+          <div className="drawer-block">
+            <h3>Architecture</h3>
+            <p>{project.architecture}</p>
+          </div>
+
+          {project.highlights && (
+            <div className="drawer-block">
+              <h3>Engineering Highlights</h3>
+              <ul className="drawer-list">
+                {project.highlights.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="drawer-block">
+            <h3>Tech Stack</h3>
+            <div className="drawer-tags">
+              {project.stack.map((tech) => (
+                <span key={tech} className="drawer-tag">{tech}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="drawer-footer">
+          {project.liveUrl && (
+            <span className="cta-frame drawer-cta-wrap">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cta-primary slot-trigger drawer-cta"
+              >
+                <SlotText light>Open Live Demo</SlotText>
+                <FiArrowUpRight size={15} />
+              </a>
+            </span>
+          )}
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="drawer-github"
+          >
+            <FiGithub size={16} />
+            <span>View Source on GitHub</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  );
+};
+
+export default ProjectDrawer;

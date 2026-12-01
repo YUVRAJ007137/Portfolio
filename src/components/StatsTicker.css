@@ -1,42 +1,71 @@
-/* ─── STATS TICKER ─── */
-.ticker {
-  width: 100%;
-  padding: 20px 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-  overflow: hidden;
+/* ─── CROSSED ±3.5° DIAGONAL SLIDING STRIPS (HERO FIRST-GLANCE STAGE) ─── */
+.ticker-cross {
   position: relative;
-  z-index: 10;
+  width: 100%;
+  height: 140px;
+  margin-top: -22px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
 }
 
-/* Fading edges */
-.ticker::before,
-.ticker::after {
-  content: '';
+.ticker-ribbon {
   position: absolute;
-  top: 0;
-  width: 200px;
-  height: 100%;
+  left: -25%;
+  width: 150%;
+  padding: 12px 0;
+  overflow: hidden;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.38);
+  will-change: transform;
+}
+
+/* Front Ribbon: Tilted -3.5deg, Right -> Left */
+.ticker-ribbon--front {
   z-index: 2;
-  pointer-events: none;
+  transform: rotate(-3.5deg);
+  background: var(--accent);
+  color: var(--accent-on);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: 0 16px 48px var(--accent-soft), 0 10px 28px rgba(0, 0, 0, 0.45);
 }
-.ticker::before {
-  left: 0;
-  background: linear-gradient(to right, var(--surface), transparent);
-}
-.ticker::after {
-  right: 0;
-  background: linear-gradient(to left, var(--surface), transparent);
+
+/* Back Crossing Ribbon: Tilted +3.5deg, Left -> Right */
+.ticker-ribbon--back {
+  z-index: 1;
+  transform: rotate(3.5deg);
+  background: var(--surface-raised);
+  color: var(--text);
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  backdrop-filter: blur(12px);
 }
 
 .ticker__track {
   display: flex;
   width: max-content;
-  animation: ticker-scroll 25s linear infinite;
 }
 
-.ticker__track:hover {
+.ticker__track--rtl {
+  animation: ticker-rtl 19s linear infinite;
+}
+
+.ticker__track--ltr {
+  animation: ticker-ltr 22s linear infinite;
+}
+
+.ticker-ribbon:hover .ticker__track {
   animation-play-state: paused;
 }
 
@@ -46,41 +75,63 @@
   flex-shrink: 0;
 }
 
-.ticker__stat {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 0 30px;
+.ticker__item {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0 24px;
   white-space: nowrap;
 }
 
-.ticker__value {
-  font-size: 22px;
-  font-weight: 900;
-  color: var(--text);
-  letter-spacing: -0.5px;
+.ticker-ribbon--front .ticker__item {
+  color: var(--accent-on);
 }
 
-.ticker__label {
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--text-secondary);
+.ticker-ribbon--back .ticker__item {
+  color: var(--text);
 }
 
 .ticker__sep {
-  color: var(--green);
-  font-size: 10px;
-  opacity: 0.5;
+  font-size: 11px;
+  opacity: 0.78;
 }
 
-@keyframes ticker-scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-33.333%); }
+.ticker-ribbon--back .ticker__sep {
+  color: var(--accent-bright);
 }
 
-@media (max-width: 768px) {
-  .ticker::before, .ticker::after { width: 60px; }
-  .ticker__stat { padding: 0 20px; }
-  .ticker__value { font-size: 18px; }
-  .ticker__label { font-size: 12px; }
+@keyframes ticker-rtl {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
+@keyframes ticker-ltr {
+  0% {
+    transform: translateX(-33.333%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 980px) {
+  .ticker-cross {
+    height: 120px;
+    margin-top: -12px;
+  }
+
+  .ticker-ribbon {
+    padding: 10px 0;
+  }
+
+  .ticker__item {
+    font-size: 13px;
+    padding: 0 16px;
+  }
 }

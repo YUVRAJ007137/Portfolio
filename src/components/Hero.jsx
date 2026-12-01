@@ -1,103 +1,251 @@
-import React, { useState, useEffect, useRef } from 'react';
-import InteractiveGrid from './InteractiveGrid';
+import React, { useRef, useState } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { FiArrowRight, FiCheck, FiCopy, FiCpu, FiVideo } from 'react-icons/fi';
+import { SiNextdotjs, SiPython, SiReact, SiTypescript } from 'react-icons/si';
+import { profile } from '../data/portfolioData';
+import ViewfinderBox from './ViewfinderBox';
+import SlotText from './SlotText';
 import './Hero.css';
 
+const headlineContainer = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+  },
+};
+
+const headlineWord = {
+  hidden: { opacity: 0, y: 26, filter: 'blur(6px)' },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
 const Hero = () => {
-  const firstName = "YUVRAJ";
-  const lastName = "CHAUDHARI";
-  const fullName = firstName + " " + lastName;
-  const [charCount, setCharCount] = useState(0);
-  const [phase, setPhase] = useState(0); // 0: typing, 1: divider, 2: subtitle, 3: badges
-  const heroRef = useRef(null);
+  const [copied, setCopied] = useState(false);
+  const [visualMode, setVisualMode] = useState('cinema');
+  const stageRef = useRef(null);
 
-  useEffect(() => {
-    let i = 0;
-    const type = setInterval(() => {
-      if (i < fullName.length) {
-        i++;
-        setCharCount(i);
-      } else {
-        clearInterval(type);
-        setTimeout(() => setPhase(1), 200);
-        setTimeout(() => setPhase(2), 700);
-        setTimeout(() => setPhase(3), 1100);
-      }
-    }, 80);
-    return () => clearInterval(type);
-  }, []);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const springX = useSpring(mouseX, { stiffness: 150, damping: 22 });
+  const springY = useSpring(mouseY, { stiffness: 150, damping: 22 });
+  const rotateY = useTransform(springX, [-0.5, 0.5], [-7, 7]);
+  const rotateX = useTransform(springY, [-0.5, 0.5], [7, -7]);
 
-  // Parallax
-  useEffect(() => {
-    const handleScroll = () => {
-      if (heroRef.current) {
-        const scroll = window.scrollY;
-        const bg = heroRef.current.querySelector('.hero__bg');
-        const content = heroRef.current.querySelector('.hero__content');
-        if (bg) bg.style.transform = `scale(1.1) translateY(${scroll * 0.3}px)`;
-        if (content) content.style.transform = `translateY(${scroll * 0.15}px)`;
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const handleStageMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    mouseX.set(px - 0.5);
+    mouseY.set(py - 0.5);
+    if (stageRef.current) {
+      stageRef.current.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
+      stageRef.current.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
+    }
+  };
 
-  // Determine how many chars of each name to show
-  const firstNameVisible = fullName.substring(0, Math.min(charCount, firstName.length));
-  const lastNameVisible = charCount > firstName.length + 1
-    ? lastName.substring(0, charCount - firstName.length - 1)
-    : '';
-  const cursorOnFirst = charCount <= firstName.length;
+  const resetStageTilt = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard?.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
 
   return (
-    <section className="hero" ref={heroRef}>
-      <div className="hero__bg" />
-      <div className="hero__gradient" />
-      
-      {/* Hero-specific grid overlaying the background */}
-      <InteractiveGrid isFixed={false} avoidRightSide={false} hideDim={true} />
+    <section className="hero" id="top">
+      <div className="hero__ambient" aria-hidden="true" />
 
-      <div className="hero__content">
-        <div className="hero__label">
-          <span className="hero__label-line" />
-          <span className={`hero__label-text ${phase >= 2 ? 'show' : ''}`}>Full-stack developer with AI integration skills</span>
+      <div className="hero__split">
+        {/* Left Editorial Column */}
+        <div className="hero__left">
+          <motion.div
+            className="hero__status live-hover-pill"
+            initial={{ opacity: 0, y: -14, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <span className="hero__status-dot" aria-hidden="true" />
+            <span>Available for AI &amp; Full-Stack Internships</span>
+          </motion.div>
+
+          <motion.h1
+            className="hero__title living-heading"
+            variants={headlineContainer}
+            initial="hidden"
+            animate="show"
+          >
+            <motion.span className="hero__word" variants={headlineWord}>
+              <span className="living-word" style={{ '--word-delay': '0s' }}>Building</span>
+            </motion.span>{' '}
+            <motion.span className="hero__word" variants={headlineWord}>
+              <span className="living-word living-word--el" style={{ '--word-delay': '0.28s' }}>
+                <ViewfinderBox>Intelligent</ViewfinderBox>
+              </span>
+            </motion.span>
+            <br />
+            <motion.span className="hero__word" variants={headlineWord}>
+              <span className="living-word" style={{ '--word-delay': '0.56s' }}>Software</span>
+            </motion.span>{' '}
+            <motion.span className="hero__word" variants={headlineWord}>
+              <span className="living-word" style={{ '--word-delay': '0.84s' }}>That</span>
+            </motion.span>{' '}
+            <motion.span className="hero__word" variants={headlineWord}>
+              <span className="living-word" style={{ '--word-delay': '1.12s' }}>Ships</span>
+            </motion.span>{' '}
+            <motion.span className="hero__word" variants={headlineWord}>
+              <span className="living-word" style={{ '--word-delay': '1.4s' }}>
+                Fast.<span className="hero__cursor" aria-hidden="true">_</span>
+              </span>
+            </motion.span>
+          </motion.h1>
+
+          <motion.p
+            className="hero__subtitle"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          >
+            I&apos;m Yuvraj Chaudhari — engineering sub-100ms computer vision apps, end-to-end encrypted platforms, and Gemini-powered workflows from Chalisgaon &amp; Mumbai.
+          </motion.p>
+
+          <motion.div
+            className="hero__actions"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <span className="cta-frame">
+              <a href="#projects" className="cta-primary slot-trigger">
+                <SlotText light>Explore Projects</SlotText>
+                <FiArrowRight size={16} />
+              </a>
+            </span>
+
+            <button
+              type="button"
+              className="hero__secondary-btn"
+              onClick={handleCopyEmail}
+            >
+              {copied ? <FiCheck size={15} className="hero__btn-ok" /> : <FiCopy size={15} />}
+              <span>{copied ? 'Email Copied' : profile.email}</span>
+            </button>
+
+            <div className="hero__stack-row" aria-label="Core stack">
+              <span className="live-hover-pill" style={{ '--pill-delay': '0s' }} title="React"><SiReact size={15} /></span>
+              <span className="live-hover-pill" style={{ '--pill-delay': '0.5s' }} title="TypeScript"><SiTypescript size={13} /></span>
+              <span className="live-hover-pill" style={{ '--pill-delay': '1s' }} title="Next.js"><SiNextdotjs size={15} /></span>
+              <span className="live-hover-pill" style={{ '--pill-delay': '1.5s' }} title="Python"><SiPython size={15} /></span>
+            </div>
+          </motion.div>
+
+          {/* 3D Hover Telemetry Strip */}
+          <motion.div
+            className="hero__metrics"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="hero__metric live-hover-pill" style={{ '--pill-delay': '0s' }}>
+              <strong>8+</strong>
+              <span>Live Systems Shipped</span>
+            </div>
+            <div className="hero__metric live-hover-pill" style={{ '--pill-delay': '0.7s' }}>
+              <strong>&lt;100ms</strong>
+              <span>Real-Time CV Pipeline</span>
+            </div>
+            <div className="hero__metric live-hover-pill" style={{ '--pill-delay': '1.4s' }}>
+              <strong>BE AI</strong>
+              <span>University of Mumbai</span>
+            </div>
+          </motion.div>
         </div>
 
-        <h1 className="hero__name">
-          <span className="hero__name-line">
-            {firstNameVisible.split('').map((char, i) => (
-              <span key={`f-${i}`} className="hero__char">{char}</span>
-            ))}
-            {cursorOnFirst && <span className="hero__cursor">|</span>}
-          </span>
-          <span className="hero__name-line">
-            {lastNameVisible.split('').map((char, i) => (
-              <span key={`l-${i}`} className="hero__char">{char}</span>
-            ))}
-            {!cursorOnFirst && <span className="hero__cursor">|</span>}
-          </span>
-        </h1>
+        {/* Right Sculpted 3D Cinema / Neural Stage */}
+        <motion.div
+          className="hero__right"
+          initial={{ opacity: 0, clipPath: 'inset(8% 8% 8% 8% round 26px)' }}
+          animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 26px)' }}
+          transition={{ duration: 0.85, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          style={{ perspective: 1100 }}
+        >
+          <div className="hero-stage-float">
+            <motion.div
+              ref={stageRef}
+              className="hero-stage"
+              style={{ rotateX, rotateY }}
+              onMouseMove={handleStageMove}
+              onMouseLeave={resetStageTilt}
+            >
+              <img
+                src="/desk_background.png"
+                alt="Yuvraj Chaudhari silhouette portrait"
+                className={`hero-stage__img ${visualMode === 'neural' ? 'hero-stage__img--hidden' : ''}`}
+              />
+              <img
+                src="/hero-art.png"
+                alt="Yuvraj Chaudhari wireframe particle visualization"
+                className={`hero-stage__img hero-stage__img--neural ${visualMode === 'neural' ? 'hero-stage__img--visible' : ''}`}
+              />
+              <div className="hero-stage__scrim" aria-hidden="true" />
+              <div className="hero-stage__glare" aria-hidden="true" />
 
-        <div className={`hero__divider ${phase >= 1 ? 'show' : ''}`} />
+              <span className="hero-stage__tick hero-stage__tick--tl" aria-hidden="true" />
+              <span className="hero-stage__tick hero-stage__tick--tr" aria-hidden="true" />
+              <span className="hero-stage__tick hero-stage__tick--bl" aria-hidden="true" />
+              <span className="hero-stage__tick hero-stage__tick--br" aria-hidden="true" />
 
-        <div className={`hero__badges ${phase >= 3 ? 'show' : ''}`}>
-          <span className="hero__badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-            Open to Work
-          </span>
-          <span className="hero__badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-            Creative Developer
-          </span>
-          <span className="hero__badge">
-             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-            Tech Enthusiast
-          </span>
-        </div>
-      </div>
+              <div className="hero-stage__hud">
+                <div className="hero-stage__top">
+                  <span className="hero-stage__cam">
+                    <i /> {visualMode === 'cinema' ? 'CAM_01 // STUDIO' : 'MESH_02 // NEURAL'}
+                  </span>
 
-      <div className={`hero__scroll ${phase >= 3 ? 'show' : ''}`}>
-        <div className="hero__scroll-line" />
-        <span>scroll</span>
+                  <div className="hero-stage__switcher" role="group" aria-label="Hero visual mode">
+                    <button
+                      type="button"
+                      className={visualMode === 'cinema' ? 'is-active' : ''}
+                      onClick={() => setVisualMode('cinema')}
+                    >
+                      <FiVideo size={12} /> Silhouette
+                    </button>
+                    <button
+                      type="button"
+                      className={visualMode === 'neural' ? 'is-active' : ''}
+                      onClick={() => setVisualMode('neural')}
+                    >
+                      <FiCpu size={12} /> Mesh
+                    </button>
+                  </div>
+                </div>
+
+                <div className="hero-stage__bottom">
+                  <div>
+                    <span className="hero-stage__script">Crafted for real-world impact</span>
+                    <h2 className="hero-stage__caption">Engineer &amp; Filmmaker</h2>
+                  </div>
+                  <Link to="/#about" className="hero-stage__link slot-trigger">
+                    <SlotText light>About</SlotText>
+                    <FiArrowRight size={14} />
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

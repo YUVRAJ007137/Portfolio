@@ -1,188 +1,295 @@
-/* ─── YOUTUBE VIDEOS ─── */
-.yt-videos {
+/* ─── CREATIVE MEDIA & THEATER SECTION ─── */
+.media-section {
   width: 100%;
-  padding: 80px 0 40px;
+  padding: 88px 24px;
   border-top: 1px solid var(--border);
-  overflow: hidden;
 }
 
-.yt-videos__header-wrap {
+.media-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 40px;
 }
 
-.yt-videos__header {
-  margin-bottom: 50px;
-}
-
-/* ─── INFINITE MARQUEE ─── */
-.yt-marquee {
-  width: 100%;
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
-}
-
-.yt-marquee__track {
+.media-header {
   display: flex;
-  gap: 24px;
-  width: max-content;
-  animation: marquee-scroll 10s linear infinite;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 40px;
 }
 
-.yt-marquee__track:hover {
-  animation-play-state: paused;
+.media-title {
+  margin-top: 2px;
 }
 
-@keyframes marquee-scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+.media-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 20px;
+  align-items: stretch;
 }
 
-/* ─── CARD ─── */
-.yt-card {
-  flex-shrink: 0;
-  width: 400px;
-  background: rgba(18, 18, 18, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 14px;
+.media-grid-slot {
+  display: flex;
+  height: 100%;
+}
+
+.media-player-card {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  border-radius: 22px;
   overflow: hidden;
-  text-decoration: none;
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  display: block;
-  filter: blur(0px) brightness(1);
-  transform: scale(1);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s ease;
 }
 
-/* When ANY card in the track is hovered, dim + blur ALL cards */
-.yt-marquee__track:hover .yt-card {
-  filter: blur(2.5px) brightness(0.5);
-  transform: scale(0.95);
+.media-player-card:hover {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  transform: translateY(-3px);
 }
 
-/* Then un-blur the ONE card being hovered */
-.yt-marquee__track:hover .yt-card:hover {
-  filter: blur(0px) brightness(1);
-  transform:  scale(1.0);
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(255, 255, 255, 0.1);
-}
-
-/* Thumbnail */
-.yt-card__thumbnail {
+.media-player-card__thumb {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #000;
+  background: #050507;
 }
 
-.yt-card__thumbnail img {
+.media-player-card__thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.6s var(--ease-out);
 }
 
-.yt-marquee__track:hover .yt-card:hover .yt-card__thumbnail img {
-  transform: scale(1.05);
+.media-player-card:hover .media-player-card__thumb img {
+  transform: scale(1.04);
 }
 
-/* Card Info */
-.yt-card__info {
-  padding: 18px 22px 20px;
+.media-player-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.72) 100%);
 }
 
-.yt-card__title {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text);
-  line-height: 1.4;
-  margin-bottom: 10px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.media-player-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-on);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  box-shadow: 0 0 32px var(--accent-glow);
+  transition: transform 0.3s var(--ease-out), background-color 0.25s ease;
 }
 
-/* Stats Row */
-.yt-card__stats {
+.media-player-card:hover .media-player-card__play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--accent-bright);
+}
+
+.media-player-card__script {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  font-family: var(--font-script);
+  font-size: 26px;
+  color: var(--accent-bright);
+}
+
+.media-player-card__meta {
+  padding: 22px 24px;
   display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.media-player-card__meta h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.media-player-card__meta p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.media-player-card__stats {
+  display: flex;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.media-player-card__stats span {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: wrap;
 }
 
-.yt-card__stat {
+/* Story Aside Card */
+.media-story-card {
+  width: 100%;
+  height: 100%;
+  padding: 28px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.media-story-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--accent-tint);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  color: var(--accent-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.media-story-card__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.media-story-card h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.media-story-card p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: auto;
+}
+
+.media-story-card__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.media-watch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--accent-on);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.media-yt-link {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
 }
 
-.yt-card__stat svg {
-  width: 14px;
-  height: 14px;
-  opacity: 0.8;
+.media-yt-link:hover {
+  color: var(--accent);
 }
 
-.yt-card__dot {
-  color: var(--green);
-  opacity: 0.4;
-  font-size: 10px;
+/* Theater Modal */
+.theater-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
 
-/* ─── RESPONSIVE ─── */
-@media (max-width: 768px) {
-  .yt-videos {
-    padding: 80px 0 60px;
+.theater-modal {
+  width: min(100%, 920px);
+  border-radius: 20px;
+  background: #0a0a0c;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75);
+}
+
+.theater-modal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.theater-modal__bar button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theater-modal__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.theater-modal__frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .media-section {
+    padding: 68px 20px;
   }
 
-  .yt-videos__header-wrap {
-    padding: 0 24px;
+  .media-grid {
+    grid-template-columns: 1fr;
   }
-
-  .yt-card {
-    width: 300px;
-  }
-
-  .yt-marquee__track {
-    gap: 16px;
-  }
-}
-
-/* ─── LIGHT THEME ─── */
-[data-theme="light"] .yt-card {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(21, 128, 61, 0.15);
-  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
-}
-
-[data-theme="light"] .yt-marquee__track:hover .yt-card {
-  filter: blur(2.5px) brightness(0.85);
-}
-
-[data-theme="light"] .yt-marquee__track:hover .yt-card:hover {
-  filter: blur(0px) brightness(1);
-  border-color: rgba(21, 128, 61, 0.4);
-  box-shadow:
-    0 20px 50px rgba(17, 24, 39, 0.12),
-    0 0 24px rgba(21, 128, 61, 0.1);
-}
-
-[data-theme="light"] .yt-card__title {
-  color: #1a1a1a;
-}
-
-[data-theme="light"] .yt-card__stat {
-  color: #15803d;
-}
-
-[data-theme="light"] .yt-card__dot {
-  color: #15803d;
 }

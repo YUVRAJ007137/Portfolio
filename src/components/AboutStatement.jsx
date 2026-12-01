@@ -1,124 +1,161 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { FiMapPin } from 'react-icons/fi';
+import { profile, skillGroups } from '../data/portfolioData';
+import ViewfinderBox from './ViewfinderBox';
+import { LivingHeading, Tilt3DCard } from './MotionPrimitives';
 import './AboutStatement.css';
 
-const skills = ["React", "Python", "JavaScript", "TypeScript", "Firebase", "Node.js", "Tailwind CSS", "Git", "SQL"];
+const skillsContainer = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.025, delayChildren: 0.1 },
+  },
+};
+
+const skillPill = {
+  hidden: { opacity: 0, scale: 0.85, y: 8 },
+  show: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: { type: 'spring', stiffness: 320, damping: 22 },
+  },
+};
 
 const AboutStatement = () => {
   return (
-    <motion.section
-      className="about"
-      id="about"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, margin: "-100px" }}
-    >
-      <div className="about__inner">
+    <section className="about-section" id="about">
+      <div className="about-inner">
         <motion.div
-          className="about__header"
+          className="about-header"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-num">05</span>
-          <h2 className="section-title">About</h2>
+          <ViewfinderBox compact>06 // ABOUT &amp; STACK</ViewfinderBox>
+          <LivingHeading as="h2" className="section-title about-title">
+            Builder Behind The Terminal
+          </LivingHeading>
         </motion.div>
 
-        <div className="bento-grid">
-          {/* Card 1: Profile Image */}
-          <motion.div
-            className="bento-card bento-card--image"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+        <div className="about-bento">
+          {/* Portrait Card: 3D Tilt + Focus-Pull Entrance */}
+          <Tilt3DCard
+            maxTilt={5}
+            floatDelay={0}
+            floatDistance={4}
+            wrapperClassName="about-portrait-slot"
+            className="about-card about-card--portrait"
+            initial={{ opacity: 0, scale: 0.94, filter: 'blur(10px)' }}
+            whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="bento-card__image-container">
-              {/* Floating Particles */}
-              <div className="floating-particles">
-                <div className="particle particle-1"></div>
-                <div className="particle particle-2"></div>
-              </div>
-              
-              {/* Hexagon Profile Image */}
-              <div className="hexagon-wrapper">
-                <div className="hexagon-outer">
-                  <img src="/profile.jpg" alt="Yuvraj Chaudhari" className="hexagon-inner" />
+            <div className="portrait-frame">
+              <img
+                src="/profile.jpg"
+                alt="Yuvraj Chaudhari portrait"
+                className="portrait-img"
+              />
+              <div className="portrait-vignette" aria-hidden="true" />
+              <div className="portrait-overlay">
+                <span className="portrait-badge live-hover-pill">
+                  <i aria-hidden="true" />
+                  <span>Open to Internships</span>
+                </span>
+                <div className="portrait-caption">
+                  <strong>{profile.name}</strong>
+                  <span>B.E. Artificial Intelligence</span>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </Tilt3DCard>
 
-          {/* Card 2: Terminal Bio */}
-          <motion.div
-            className="bento-card bento-card--bio"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+          {/* Bio Terminal Card */}
+          <Tilt3DCard
+            maxTilt={3}
+            floatDelay={0.7}
+            floatDistance={3}
+            className="about-card about-card--bio"
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="bento-card__content terminal-window">
-              <div className="terminal-header">
-                <span className="dot dot-red"></span>
-                <span className="dot dot-yellow"></span>
-                <span className="dot dot-green"></span>
+            <div className="about-term__bar">
+              <div className="about-term__dots" aria-hidden="true">
+                <span />
+                <span />
+                <span />
               </div>
-              <div className="terminal-line">
-                <span className="terminal-prompt">yuvraj@portfolio:~$</span> cat bio.txt
-              </div>
-              <p className="about__bio">
-                I'm a full-stack developer currently in my Direct Second Year of BE in AI & ML.
-                I believe in building systems that work — not just look pretty. I write clean code,
-                move fast, and care deeply about the craft of shipping real-world software.
+              <span className="about-term__path">yuvraj@ai-lab: ~/philosophy.md</span>
+            </div>
+
+            <div className="about-term__body">
+              <p className="about-term__cmd">
+                <span>$</span> cat philosophy.md
               </p>
-              <div className="terminal-line">
-                <span className="terminal-prompt">yuvraj@portfolio:~$</span> <span className="terminal-cursor"></span>
+              <p className="about-term__copy">
+                I&apos;m a Direct Second Year B.E. Artificial Intelligence student who ships software fast — from sub-100ms computer vision monitoring and encrypted messaging apps to Gemini-driven workflows. I care about clean architecture, calm dark interfaces, and building tools people actually use.
+              </p>
+              <div className="about-location-pill live-hover-pill">
+                <span className="about-radar" aria-hidden="true">
+                  <span className="about-radar__sweep" />
+                  <i />
+                </span>
+                <FiMapPin size={14} />
+                <span>{profile.location} · IST (UTC+5:30)</span>
               </div>
             </div>
-          </motion.div>
+          </Tilt3DCard>
 
-          {/* Card 3: Skills */}
-          <motion.div
-            className="bento-card bento-card--skills"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+          {/* Categorized Stack Matrix */}
+          <Tilt3DCard
+            maxTilt={3}
+            floatDelay={1.3}
+            floatDistance={3}
+            className="about-card about-card--skills"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.6, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="bento-card__content">
-              <h3 className="bento-title">Tech Stack</h3>
-              <div className="about__skills">
-                {skills.map((skill, i) => (
-                  <span key={i} className="about__skill">{skill}</span>
-                ))}
-              </div>
+            <div className="skills-head">
+              <h3>Technical Stack</h3>
+              <span>AI · Web · Systems</span>
             </div>
-          </motion.div>
 
-          {/* Card 4: Location */}
-          <motion.div
-            className="bento-card bento-card--location"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <div className="bento-card__content location-content">
-              <div className="radar">
-                <div className="radar-sweep"></div>
-                <div className="radar-dot"></div>
-              </div>
-              <div className="location-text">
-                <h3 className="bento-title" style={{ marginBottom: "4px" }}>Based In</h3>
-                <p>Chalisgaon, Jalgaon</p>
-                <p style={{ fontSize: "11px", color: "var(--text-secondary)", marginTop: "2px" }}>Maharashtra, India</p>
-              </div>
-            </div>
-          </motion.div>
+            <motion.div
+              className="skills-groups"
+              variants={skillsContainer}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: '-40px' }}
+            >
+              {skillGroups.map((group) => (
+                <div key={group.title} className="skills-group">
+                  <h4>{group.title}</h4>
+                  <div className="skills-tags">
+                    {group.items.map((item, sIdx) => (
+                      <motion.span
+                        key={item}
+                        className="skill-pill live-hover-pill"
+                        style={{ '--pill-delay': `${(sIdx % 5) * 0.4}s` }}
+                        variants={skillPill}
+                      >
+                        {item}
+                      </motion.span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          </Tilt3DCard>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 };
 

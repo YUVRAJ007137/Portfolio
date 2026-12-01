@@ -6,20 +6,20 @@ import Education from '../components/Education';
 import ProjectsTerminal from '../components/ProjectsTerminal';
 import YouTubeVideos from '../components/YouTubeVideos';
 import AboutStatement from '../components/AboutStatement';
-import Contact from '../components/Contact';
 import GitHubStats from '../components/GitHubStats';
+import Contact from '../components/Contact';
 
-const Home = () => {
+const Home = ({ onSelectProject }) => {
   return (
-    <main>
+    <main id="main-content">
       <Hero />
       <StatsTicker />
+      <ProjectsTerminal onSelectProject={onSelectProject} />
       <ExperienceTimeline />
       <Education />
-      <ProjectsTerminal />
       <YouTubeVideos />
-      <GitHubStats />
       <AboutStatement />
+      <GitHubStats />
       <Contact />
     </main>
   );
