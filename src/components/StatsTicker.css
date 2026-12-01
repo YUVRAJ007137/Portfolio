@@ -49,7 +49,6 @@
   color: var(--text);
   border-top: 1px solid var(--border-strong);
   border-bottom: 1px solid var(--border-strong);
-  backdrop-filter: blur(12px);
 }
 
 .ticker__track {

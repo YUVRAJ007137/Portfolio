@@ -52,13 +52,12 @@
   color: var(--contrast-sub);
 }
 
-/* Sticky Card Stack with 3D Perspective Depth */
+/* Sticky Card Stack (pure 2D sticky + scale for zero Chromium subpixel jitter) */
 .stacked-cards {
   display: flex;
   flex-direction: column;
   gap: 32px;
   padding-bottom: 24px;
-  perspective: 1200px;
 }
 
 .stack-card {
@@ -70,7 +69,6 @@
   gap: 32px;
   align-items: stretch;
   transform-origin: top center;
-  transform-style: preserve-3d;
   box-shadow: 0 26px 64px rgba(0, 0, 0, 0.18);
   will-change: transform;
 }

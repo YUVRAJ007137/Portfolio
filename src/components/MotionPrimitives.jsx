@@ -1,10 +1,10 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import './MotionPrimitives.css';
 
 /**
- * Interactive 3D perspective card with spring cursor tilt, specular glare,
- * and an outer floating layer so CSS float never conflicts with Framer 3D tilt.
+ * Interactive 3D perspective card with spring cursor tilt and specular glare.
+ * Tilts smoothly only on intentional pointer hover (reset when scrolling so cards never jitter).
  */
 export const Tilt3DCard = ({
   children,
@@ -12,12 +12,12 @@ export const Tilt3DCard = ({
   wrapperClassName = '',
   as = 'div',
   maxTilt = 4.5,
-  floatDelay = 0,
-  floatDistance = 4,
-  disableFloat = false,
   ...rest
 }) => {
   const cardRef = useRef(null);
+  const isScrollingRef = useRef(false);
+  const scrollTimerRef = useRef(0);
+
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
 
@@ -27,8 +27,25 @@ export const Tilt3DCard = ({
   const rotateY = useTransform(springX, [-0.5, 0.5], [-maxTilt, maxTilt]);
   const rotateX = useTransform(springY, [-0.5, 0.5], [maxTilt, -maxTilt]);
 
+  useEffect(() => {
+    const onScroll = () => {
+      isScrollingRef.current = true;
+      mx.set(0);
+      my.set(0);
+      clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = window.setTimeout(() => {
+        isScrollingRef.current = false;
+      }, 160);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      clearTimeout(scrollTimerRef.current);
+    };
+  }, [mx, my]);
+
   const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
+    if (isScrollingRef.current || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
@@ -46,13 +63,7 @@ export const Tilt3DCard = ({
   const MotionTag = motion[as] || motion.div;
 
   return (
-    <div
-      className={`tilt3d-perspective ${!disableFloat ? 'tilt3d-float' : ''} ${wrapperClassName}`.trim()}
-      style={{
-        '--float-delay': `${floatDelay}s`,
-        '--float-dist': `${floatDistance}px`,
-      }}
-    >
+    <div className={`tilt3d-perspective ${wrapperClassName}`.trim()}>
       <MotionTag
         ref={cardRef}
         className={`tilt3d-card ${className}`.trim()}
@@ -73,7 +84,8 @@ export const Tilt3DCard = ({
 };
 
 /**
- * Heading wrapper giving words a gentle living sinusoidal wave + hover depth.
+ * Heading wrapper giving words a crisp interactive hover lift and subtle glow cadence
+ * without continuous vertical text-wobble during page scrolling.
  */
 export const LivingHeading = ({
   children,
@@ -92,7 +104,7 @@ export const LivingHeading = ({
           <span
             key={`${keyPrefix}-${wordIdx}-${idx}`}
             className="living-word"
-            style={{ '--word-delay': `${(delay + wordIdx * 0.28).toFixed(2)}s` }}
+            style={{ '--word-delay': `${(delay + wordIdx * 0.25).toFixed(2)}s` }}
           >
             {token}
           </span>
@@ -109,7 +121,7 @@ export const LivingHeading = ({
         <span
           key={`${keyPrefix}-el-${wordIdx}`}
           className="living-word living-word--el"
-          style={{ '--word-delay': `${(delay + wordIdx * 0.28).toFixed(2)}s` }}
+          style={{ '--word-delay': `${(delay + wordIdx * 0.25).toFixed(2)}s` }}
         >
           {item}
         </span>

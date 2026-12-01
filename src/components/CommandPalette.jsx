@@ -164,7 +164,7 @@ const CommandPalette = ({ isOpen, onClose, onSelectProject, theme, onSelectTheme
           </button>
         </div>
 
-        <div className="cmd-list">
+        <div className="cmd-list" data-lenis-prevent>
           {filtered.length === 0 ? (
             <div className="cmd-empty">No matching command for &ldquo;{query}&rdquo;</div>
           ) : (

@@ -34,7 +34,7 @@ const ProjectDrawer = ({ project, onClose }) => {
           </button>
         </div>
 
-        <div className="drawer-content">
+        <div className="drawer-content" data-lenis-prevent>
           <h2 className="drawer-title">{project.name}</h2>
           <p className="drawer-lead">{project.description}</p>
 
@@ -48,7 +48,7 @@ const ProjectDrawer = ({ project, onClose }) => {
             <div className="drawer-stat">
               <FiClock size={15} />
               <div>
-                <small>Build Time</small>
+                <small>Timeline</small>
                 <strong>{project.builtIn}</strong>
               </div>
             </div>
@@ -113,15 +113,17 @@ const ProjectDrawer = ({ project, onClose }) => {
               </a>
             </span>
           )}
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="drawer-github"
-          >
-            <FiGithub size={16} />
-            <span>View Source on GitHub</span>
-          </a>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="drawer-github"
+            >
+              <FiGithub size={16} />
+              <span>View Source on GitHub</span>
+            </a>
+          )}
         </div>
       </aside>
     </div>

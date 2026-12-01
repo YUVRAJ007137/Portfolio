@@ -11,10 +11,9 @@ import './ProjectsTerminal.css';
 const categories = ['All', 'AI / ML', 'Full-Stack', 'Systems'];
 
 const StickyCard = ({ proj, idx, total, scrollYProgress, onSelectProject }) => {
-  const targetScale = 1 - (total - 1 - idx) * 0.045;
+  const targetScale = 1 - (total - 1 - idx) * 0.04;
   const start = idx / total;
   const scale = useTransform(scrollYProgress, [start, 1], [1, targetScale]);
-  const rotateX = useTransform(scrollYProgress, [start, 1], [0, (total - 1 - idx) * 2.5]);
   const surfaceClass = `stack-card--${idx + 1}`;
 
   return (
@@ -22,13 +21,12 @@ const StickyCard = ({ proj, idx, total, scrollYProgress, onSelectProject }) => {
       className={`stack-card ${surfaceClass}`}
       style={{
         scale,
-        rotateX,
         top: `calc(88px + ${idx * 22}px)`,
       }}
-      initial={{ opacity: 0, y: 42 }}
+      initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="stack-card__body">
         <div>
@@ -75,9 +73,11 @@ const StickyCard = ({ proj, idx, total, scrollYProgress, onSelectProject }) => {
                   Live <FiArrowUpRight size={14} />
                 </a>
               )}
-              <a href={proj.githubUrl} target="_blank" rel="noopener noreferrer" className="stack-card__ext">
-                <FiGithub size={14} /> Code
-              </a>
+              {proj.githubUrl && (
+                <a href={proj.githubUrl} target="_blank" rel="noopener noreferrer" className="stack-card__ext">
+                  <FiGithub size={14} /> Code
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -254,15 +254,17 @@ const ProjectsTerminal = ({ onSelectProject }) => {
                         <FiArrowUpRight size={15} />
                       </a>
                     )}
-                    <a
-                      href={proj.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${proj.name} GitHub repository`}
-                      title="GitHub Repository"
-                    >
-                      <FiGithub size={15} />
-                    </a>
+                    {proj.githubUrl && (
+                      <a
+                        href={proj.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${proj.name} GitHub repository`}
+                        title="GitHub Repository"
+                      >
+                        <FiGithub size={15} />
+                      </a>
+                    )}
                   </div>
                 </motion.div>
               ))}

@@ -5,14 +5,14 @@ import { profile } from '../data/portfolioData';
 import { Tilt3DCard } from './MotionPrimitives';
 import './GitHubStats.css';
 
-const CACHE_KEY = 'yc_github_cache_v1';
+const CACHE_KEY = 'yc_github_cache_v2';
 const CACHE_TTL = 30 * 60 * 1000;
 
 const FALLBACK_STATS = {
-  repositories: 18,
-  followers: 12,
-  following: 15,
-  topLanguages: ['TypeScript', 'Python', 'JavaScript', 'CSS'],
+  repositories: 24,
+  followers: 9,
+  following: 9,
+  topLanguages: ['JavaScript', 'TypeScript', 'Python', 'HTML', 'PHP'],
 };
 
 const CountUpNumber = ({ target, active }) => {
@@ -59,7 +59,7 @@ const GitHubStats = ({ username = profile.githubUsername }) => {
 
         const [userRes, reposRes] = await Promise.all([
           fetch(`https://api.github.com/users/${username}`),
-          fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=10`),
+          fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`),
         ]);
 
         if (!userRes.ok) throw new Error('GitHub user API limit');
@@ -68,9 +68,15 @@ const GitHubStats = ({ username = profile.githubUsername }) => {
         let topLanguages = FALLBACK_STATS.topLanguages;
         if (reposRes.ok) {
           const reposData = await reposRes.json();
-          const langs = Array.from(
-            new Set(reposData.map((r) => r.language).filter(Boolean))
-          ).slice(0, 5);
+          const counts = {};
+          for (const repo of reposData) {
+            if (!repo.language) continue;
+            counts[repo.language] = (counts[repo.language] || 0) + 1;
+          }
+          const langs = Object.entries(counts)
+            .sort((a, b) => b[1] - a[1])
+            .map(([lang]) => lang)
+            .slice(0, 5);
           if (langs.length > 0) topLanguages = langs;
         }
 

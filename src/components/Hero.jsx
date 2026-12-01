@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FiArrowRight, FiCheck, FiCopy, FiCpu, FiVideo } from 'react-icons/fi';
@@ -30,6 +30,8 @@ const Hero = () => {
   const [copied, setCopied] = useState(false);
   const [visualMode, setVisualMode] = useState('cinema');
   const stageRef = useRef(null);
+  const scrollingRef = useRef(false);
+  const scrollResetRef = useRef(0);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -38,7 +40,25 @@ const Hero = () => {
   const rotateY = useTransform(springX, [-0.5, 0.5], [-7, 7]);
   const rotateX = useTransform(springY, [-0.5, 0.5], [7, -7]);
 
+  useEffect(() => {
+    const onScroll = () => {
+      scrollingRef.current = true;
+      mouseX.set(0);
+      mouseY.set(0);
+      clearTimeout(scrollResetRef.current);
+      scrollResetRef.current = window.setTimeout(() => {
+        scrollingRef.current = false;
+      }, 160);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      clearTimeout(scrollResetRef.current);
+    };
+  }, [mouseX, mouseY]);
+
   const handleStageMove = (e) => {
+    if (scrollingRef.current) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
@@ -119,7 +139,7 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
           >
-            I&apos;m Yuvraj Chaudhari — engineering sub-100ms computer vision apps, end-to-end encrypted platforms, and Gemini-powered workflows from Chalisgaon &amp; Mumbai.
+            I&apos;m Yuvraj Chaudhari, a full-stack developer and AI engineering student based between Chalisgaon and Mumbai. I build practical web apps, vision systems, and products from scratch.
           </motion.p>
 
           <motion.div
@@ -160,7 +180,7 @@ const Hero = () => {
             transition={{ duration: 0.6, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="hero__metric live-hover-pill" style={{ '--pill-delay': '0s' }}>
-              <strong>8+</strong>
+              <strong>12+</strong>
               <span>Live Systems Shipped</span>
             </div>
             <div className="hero__metric live-hover-pill" style={{ '--pill-delay': '0.7s' }}>
@@ -182,7 +202,7 @@ const Hero = () => {
           transition={{ duration: 0.85, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
           style={{ perspective: 1100 }}
         >
-          <div className="hero-stage-float">
+          <div className="hero-stage-wrap">
             <motion.div
               ref={stageRef}
               className="hero-stage"

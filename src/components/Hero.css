@@ -183,10 +183,9 @@
   color: var(--text-secondary);
 }
 
-/* Right Cinema Stage (3D Layering + Levitation + Specular Glare) */
-.hero-stage-float {
-  animation: spatial-hover-breathe 7.5s ease-in-out infinite;
-  will-change: transform;
+/* Right Cinema Stage (3D Layering + Specular Glare) */
+.hero-stage-wrap {
+  width: 100%;
 }
 
 .hero-stage {

@@ -1,14 +1,16 @@
 import React, { useEffect, useRef } from 'react';
-import { themes } from '../data/themes';
+import { DEFAULT_THEME_ID, themes } from '../data/themes';
 import './InteractiveGrid.css';
+
+const defaultThemeObj = themes.find((t) => t.id === DEFAULT_THEME_ID) || themes[0];
 
 const InteractiveGrid = ({ theme }) => {
   const canvasRef = useRef(null);
   const glowRef = useRef(null);
-  const colorRef = useRef({ rgb: [16, 185, 129], isLight: false });
+  const colorRef = useRef({ rgb: defaultThemeObj.rgb, isLight: defaultThemeObj.mode === 'light' });
 
   useEffect(() => {
-    const matched = themes.find((t) => t.id === theme) || themes[0];
+    const matched = themes.find((t) => t.id === theme) || defaultThemeObj;
     colorRef.current = {
       rgb: matched.rgb,
       isLight: matched.mode === 'light',
@@ -26,7 +28,7 @@ const InteractiveGrid = ({ theme }) => {
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const pointer = {
       x: width * 0.55,
@@ -36,12 +38,10 @@ const InteractiveGrid = ({ theme }) => {
       active: false,
     };
 
-    let scrollOffset = window.scrollY;
-
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -78,14 +78,9 @@ const InteractiveGrid = ({ theme }) => {
       pointer.active = false;
     };
 
-    const handleScroll = () => {
-      scrollOffset = window.scrollY;
-    };
-
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mouseleave', handleMouseLeave);
-    window.addEventListener('scroll', handleScroll, { passive: true });
 
     let rafId = 0;
     const startTime = performance.now();
@@ -105,9 +100,9 @@ const InteractiveGrid = ({ theme }) => {
       ctx.clearRect(0, 0, width, height);
 
       const fov = 560;
-      const centerX = width * 0.5 - normMouseX * 90;
-      const horizonY = height * 0.42 - normMouseY * 50 + Math.sin(t * 0.35) * 8;
-      const camPitch = 0.32 + Math.min(scrollOffset * 0.00018, 0.14) - normMouseY * 0.08;
+      const centerX = width * 0.5 - normMouseX * 80;
+      const horizonY = height * 0.43 - normMouseY * 42;
+      const camPitch = 0.34 - normMouseY * 0.06;
       const cosP = Math.cos(camPitch);
       const sinP = Math.sin(camPitch);
 
@@ -273,7 +268,6 @@ const InteractiveGrid = ({ theme }) => {
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
-      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 

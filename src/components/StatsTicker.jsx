@@ -7,6 +7,8 @@ const primaryStripItems = [
   'Next.js',
   'TypeScript',
   'Python',
+  'Three.js',
+  'Flutter',
   'OpenCV',
   'Gemini API',
   'Supabase',
@@ -18,7 +20,8 @@ const primaryStripItems = [
 ];
 
 const secondaryStripItems = [
-  '8+ Live Systems',
+  '12+ Live Systems',
+  '24 Public GitHub Repos',
   '<100ms Real-Time CV',
   'End-to-End Encrypted',
   'BE Artificial Intelligence',

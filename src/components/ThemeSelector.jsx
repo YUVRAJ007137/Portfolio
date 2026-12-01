@@ -1,14 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FiCheck, FiChevronDown, FiDroplet } from 'react-icons/fi';
-import { themes } from '../data/themes';
+import { DEFAULT_THEME_ID, themes } from '../data/themes';
 import './ThemeSelector.css';
 
 const ThemeSelector = ({ theme, onSelectTheme, compact = false }) => {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
 
-  const activeTheme = themes.find((t) => t.id === theme) || themes[0];
+  const activeTheme = themes.find((t) => t.id === theme) || themes.find((t) => t.id === DEFAULT_THEME_ID) || themes[0];
 
   useEffect(() => {
     if (!open) return;
@@ -71,7 +71,7 @@ const ThemeSelector = ({ theme, onSelectTheme, compact = false }) => {
               <small>{themes.length} presets</small>
             </div>
 
-            <div className="theme-sel__list">
+            <div className="theme-sel__list" data-lenis-prevent>
               {themes.map((item) => {
                 const isSelected = item.id === activeTheme.id;
                 return (

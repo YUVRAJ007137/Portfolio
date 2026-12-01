@@ -1,29 +1,13 @@
-/* ─── 3D SPATIAL TILT, SPECULAR GLARE & LIVING WAVE TYPOGRAPHY ─── */
+/* ─── 3D SPATIAL TILT, SPECULAR GLARE & CRISP LIVING TYPOGRAPHY ─── */
 .tilt3d-perspective {
   perspective: 1100px;
-}
-
-.tilt3d-float {
-  animation: spatial-hover-breathe 7.2s ease-in-out var(--float-delay, 0s) infinite;
-  will-change: transform;
 }
 
 .tilt3d-card {
   position: relative;
   transform-style: preserve-3d;
-  will-change: transform;
   --glare-x: 50%;
   --glare-y: 35%;
-}
-
-@keyframes spatial-hover-breathe {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, calc(var(--float-dist, 4px) * -1), 0);
-  }
 }
 
 .tilt3d-glare {
@@ -46,57 +30,30 @@
   opacity: 1;
 }
 
-/* ─── LIVING HEADING SUBTLE WAVE & HOVER DEPTH ─── */
-.living-heading {
-  perspective: 800px;
-}
-
+/* ─── LIVING HEADING: CRISP BREATHING LUMINANCE + 3D HOVER LIFT ─── */
 .living-word {
   display: inline-block;
-  transform-origin: center bottom;
-  animation: text-gentle-wave 5.4s ease-in-out var(--word-delay, 0s) infinite;
-  transition: transform 0.3s var(--ease-out), color 0.3s ease, text-shadow 0.3s ease;
-  will-change: transform;
+  transition: transform 0.28s var(--ease-out), color 0.28s ease, text-shadow 0.28s ease;
 }
 
 .living-word:hover {
+  transform: translateY(-2px);
   color: var(--accent-bright);
-  text-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.35);
+  text-shadow: 0 8px 22px rgba(var(--accent-rgb), 0.32);
 }
 
 .living-word--el {
   vertical-align: baseline;
 }
 
-@keyframes text-gentle-wave {
-  0%,
-  100% {
-    transform: translate3d(0, 0px, 0) rotateX(0deg);
-  }
-  50% {
-    transform: translate3d(0, -2.5px, 4px) rotateX(3deg);
-  }
-}
-
-/* Subtle live floating utility for badges/tags/pills */
+/* Subtle live floating utility for small badges/icons only */
 .live-hover-pill {
-  animation: pill-gentle-hover 5.6s ease-in-out var(--pill-delay, 0s) infinite;
   transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .live-hover-pill:hover {
-  transform: translate3d(0, -4px, 8px) !important;
+  transform: translateY(-3px);
   box-shadow: 0 10px 24px rgba(var(--accent-rgb), 0.2);
-}
-
-@keyframes pill-gentle-hover {
-  0%,
-  100% {
-    transform: translate3d(0, 0px, 0);
-  }
-  50% {
-    transform: translate3d(0, -2.5px, 0);
-  }
 }
 
 @media (hover: none), (max-width: 768px) {

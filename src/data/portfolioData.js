@@ -176,7 +176,6 @@ export const projects = [
     stack: ["React", "TypeScript", "Tailwind CSS"],
     builtIn: "5 days",
     liveUrl: "https://techdesk.studio",
-    githubUrl: "https://github.com/YUVRAJ007137/Tech_Desk_Landing_page",
     pin: false,
   },
   {
@@ -199,6 +198,143 @@ export const projects = [
     stack: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     builtIn: "4 weeks",
     githubUrl: "https://github.com/YUVRAJ007137/Driving-School-PHP-project",
+    pin: false,
+  },
+  {
+    id: 9,
+    slug: "bhoomi-setu",
+    name: "Bhoomi Setu (Land Acquisition OS)",
+    shortTag: "GovTech SIH '26",
+    metric: "Multi-Role Portal",
+    category: "Full-Stack",
+    description:
+      "Smart India Hackathon 2026 prototype streamlining public land acquisition, parcel verification, compensation tracking, and objection resolution.",
+    problem:
+      "Government land acquisition workflows span manual paper records across village, taluka, and district authorities with poor landowner visibility.",
+    architecture:
+      "React 19 + TypeScript portal backed by Supabase, Recharts analytics, OCR review, AI validation, and localized English/Hindi/Marathi i18next views.",
+    highlights: [
+      "Role-scoped verification dashboards for Landowner, Talathi, Tehsildar, Collector, and CALA",
+      "Built-in OCR record review, AI validation pipeline, and compensation ledger tracking",
+    ],
+    stack: ["TypeScript", "React", "Supabase", "Recharts", "i18next", "Tailwind CSS"],
+    builtIn: "Sep 2026",
+    liveUrl: "https://bhoomi-setu-cyan.vercel.app",
+    githubUrl: "https://github.com/YUVRAJ007137/Land-Acquisition-and-Management-System",
+    pin: false,
+  },
+  {
+    id: 10,
+    slug: "devforce",
+    name: "DevForce",
+    shortTag: "GDG Hackathon",
+    metric: "Gemini + Maps",
+    category: "AI / ML",
+    description:
+      "Proximity-based developer networking and hackathon teammate discovery platform built with Flutter, OpenStreetMap, Firebase, and Gemini 1.5 Flash.",
+    problem:
+      "Developers racing hackathon deadlines struggle to quickly locate compatible local engineers, designers, and co-builders nearby.",
+    architecture:
+      "Cross-platform Flutter Web & Android client combining boundary-constrained OpenStreetMap telemetry, reactive Firestore streams, and Gemini compatibility analysis.",
+    highlights: [
+      "Real-time proximity discovery map with coordinate stabilization and live developer chat",
+      "Gemini AI compatibility scoring and collaborative project ideation for hackathon squads",
+    ],
+    stack: ["Flutter", "Dart", "Gemini AI", "Firebase", "OpenStreetMap"],
+    builtIn: "Apr 2026",
+    liveUrl: "https://devforce-gdg-23133.web.app/",
+    githubUrl: "https://github.com/YUVRAJ007137/DevForce",
+    pin: false,
+  },
+  {
+    id: 11,
+    slug: "velocity-anatomy",
+    name: "Velocity Anatomy (3D Car Study)",
+    shortTag: "3D WebGL",
+    metric: "Three.js + Lenis",
+    category: "Full-Stack",
+    description:
+      "Scroll-driven interactive 3D automotive study featuring PCHIP Hermite spline camera choreography, exploded subsystems, and custom PBR shaders.",
+    problem:
+      "Static automotive configurators flatten spatial engineering stories instead of letting viewers inspect layered mechanical architecture.",
+    architecture:
+      "Three.js and postprocessing pipeline driven by GSAP ScrollTrigger, Lenis inertia smoothing, URL-hash customizer state, and Web Audio synthesis.",
+    highlights: [
+      "7-chapter smooth camera spline with clickable 3D engineering hotspots and 360-degree showroom orbit",
+      "6-subsystem exploded chassis view with X-Ray mode and shareable URL-hash vehicle builds",
+    ],
+    stack: ["JavaScript", "Three.js", "GSAP", "Lenis", "Vite"],
+    builtIn: "Nov 2026",
+    liveUrl: "https://velocity-anatomy.vercel.app",
+    githubUrl: "https://github.com/YUVRAJ007137/Cinematic-3D-Car-Website",
+    pin: false,
+  },
+  {
+    id: 12,
+    slug: "answer-engine",
+    name: "Answer Engine",
+    shortTag: "AI + OCR",
+    metric: "Groq Streaming",
+    category: "AI / ML",
+    description:
+      "AI-powered academic assignment solver with browser OCR, PDF parsing, streaming structured answers, KaTeX math, Mermaid diagrams, and PDF export.",
+    problem:
+      "Students working from photographed or PDF question sheets spend excessive time formatting multi-part technical solutions and diagrams.",
+    architecture:
+      "Next.js 15 App Router frontend combining pdf-parse, Tesseract.js client OCR, Groq Llama 3.3 streaming, KaTeX/Mermaid rendering, and jsPDF export.",
+    highlights: [
+      "Detects individual questions from raw text, PDFs, or images before generating structured responses",
+      "Renders Markdown tables, KaTeX equations, and Mermaid flowcharts with 1-click PDF/print export",
+    ],
+    stack: ["Next.js", "React", "Groq API", "Tesseract.js", "KaTeX", "Mermaid"],
+    builtIn: "Mar 2026",
+    liveUrl: "https://answer-engine-ai.vercel.app",
+    githubUrl: "https://github.com/YUVRAJ007137/Answer-Engine",
+    pin: false,
+  },
+  {
+    id: 13,
+    slug: "fake-news-detector",
+    name: "AI Fake News Detection System",
+    shortTag: "Dual-Engine ML",
+    metric: "<2ms SVM + Gemini",
+    category: "AI / ML",
+    description:
+      "Dual-engine news verification platform pairing sub-2ms Platt-calibrated Linear SVM classification with Google Gemini factual arbitration and MySQL telemetry.",
+    problem:
+      "Single-model classifiers either hallucinate without statistical grounding or miss live world-event context on emerging claims.",
+    architecture:
+      "React 18 + Vite dashboard backed by Flask 3.1, Scikit-Learn TF-IDF (1,2) n-gram Linear SVMs, google-genai claim checks, and an 11-table MySQL audit schema.",
+    highlights: [
+      "Arbitrates classical ML confidence against Gemini verification into AGREE, DISAGREE, or INCONCLUSIVE states",
+      "Supports PDF, DOCX, TXT, and CSV batch ingestion alongside model retraining and Chart.js analytics",
+    ],
+    stack: ["Python", "Flask", "Scikit-Learn", "React", "MySQL", "Gemini API"],
+    builtIn: "Nov 2026",
+    githubUrl: "https://github.com/YUVRAJ007137/Fake-news-detector",
+    pin: false,
+  },
+  {
+    id: 14,
+    slug: "college-file-approval-system",
+    name: "College File Approval System",
+    shortTag: "Workflow RBAC",
+    metric: "Supabase RLS",
+    category: "Systems",
+    description:
+      "Zero-backend three-stage institutional document approval platform enforcing Staff, Principal, and President sign-offs with Supabase Row-Level Security.",
+    problem:
+      "Campus administrative files stall on physical desks with no visibility into pending sign-offs or verifiable approval history.",
+    architecture:
+      "Next.js 14 App Router and TypeScript frontend backed directly by Supabase Postgres RLS policies, private document storage buckets, and audit trails.",
+    highlights: [
+      "Three-tier role-based review routing with rejection remarks and chronological audit logs",
+      "Private Supabase Storage document policies enforcing strict institutional access control",
+    ],
+    stack: ["TypeScript", "Next.js", "Supabase", "Tailwind CSS"],
+    builtIn: "May 2026",
+    liveUrl: "https://college-file-approval-system.vercel.app",
+    githubUrl: "https://github.com/YUVRAJ007137/college-file-approval-system",
     pin: false,
   },
 ];
@@ -248,19 +384,19 @@ export const educationData = [
 export const skillGroups = [
   {
     title: "AI & Computer Vision",
-    items: ["Python", "OpenCV", "Gemini API", "Stable Diffusion", "Gradio", "AI/ML"],
+    items: ["Python", "OpenCV", "Gemini API", "Scikit-Learn", "Stable Diffusion", "Groq API", "Tesseract.js"],
   },
   {
-    title: "Frontend & Motion",
-    items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "Framer Motion"],
+    title: "Frontend, 3D & Motion",
+    items: ["React", "Next.js", "TypeScript", "JavaScript", "Three.js", "Tailwind CSS", "Framer Motion"],
   },
   {
     title: "Backend & Data",
-    items: ["Node.js", "Flask", "Supabase", "Firebase", "PostgreSQL", "MySQL", "PHP"],
+    items: ["Flask", "Node.js", "Supabase", "Firebase", "PostgreSQL", "MySQL", "PHP"],
   },
   {
-    title: "Tooling & Mobile",
-    items: ["Git", "Vite", "Vercel", "Android Studio", "Linux / CLI"],
+    title: "Mobile & Tooling",
+    items: ["Flutter", "Dart", "Git", "Vite", "Vercel", "Android Studio"],
   },
 ];
 

@@ -1,19 +1,19 @@
 export const themes = [
   {
-    id: 'emerald',
-    name: 'Obsidian Jade',
-    mood: 'AI & Computer Vision',
-    mode: 'dark',
-    rgb: [16, 185, 129],
-    swatches: ['#07080A', '#10B981', '#F2F4F3'],
-  },
-  {
     id: 'copper',
     name: 'Ember Studio',
     mood: 'Warm Obsidian & Blush',
     mode: 'dark',
     rgb: [232, 96, 46],
     swatches: ['#000000', '#E8602E', '#FFF3EF'],
+  },
+  {
+    id: 'emerald',
+    name: 'Obsidian Jade',
+    mood: 'AI & Computer Vision',
+    mode: 'dark',
+    rgb: [16, 185, 129],
+    swatches: ['#07080A', '#10B981', '#F2F4F3'],
   },
   {
     id: 'cobalt',
@@ -49,4 +49,4 @@ export const themes = [
   },
 ];
 
-export const DEFAULT_THEME_ID = 'emerald';
+export const DEFAULT_THEME_ID = 'copper';
