@@ -67,11 +67,30 @@
 
 .drawer-content {
   flex: 1;
+  min-width: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 26px;
   display: flex;
   flex-direction: column;
   gap: 22px;
+}
+
+.drawer-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.drawer-logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 13px;
+  object-fit: cover;
+  background: #0d0f14;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
 }
 
 .drawer-title {
@@ -89,7 +108,8 @@
 }
 
 .drawer-mockup {
-  min-height: 240px;
+  flex-shrink: 0;
+  min-width: 0;
 }
 
 .drawer-stats {
@@ -158,6 +178,97 @@
   color: var(--accent);
 }
 
+.drawer-scale-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.drawer-scale-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+}
+
+.drawer-scale-card small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-bottom: 2px;
+}
+
+.drawer-scale-card strong {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.drawer-surfaces {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.drawer-surface-item {
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+}
+
+.drawer-surface-item strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent-bright);
+  margin-bottom: 4px;
+}
+
+.drawer-surface-item p {
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.drawer-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drawer-pillar {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+}
+
+.drawer-pillar__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.drawer-pillar__num {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent-bright);
+}
+
+.drawer-pillar__head strong {
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.drawer-pillar p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
 .drawer-tags {
   display: flex;
   flex-wrap: wrap;
@@ -211,7 +322,19 @@
 }
 
 @media (max-width: 600px) {
-  .drawer-stats {
+  .drawer-header,
+  .drawer-footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .drawer-content {
+    padding: 20px 18px;
+  }
+
+  .drawer-stats,
+  .drawer-scale-grid,
+  .drawer-surfaces {
     grid-template-columns: 1fr;
   }
 }

@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import './StatsTicker.css';
 
 const primaryStripItems = [
+  'React Native',
+  'Expo Router',
   'React',
   'Next.js',
   'TypeScript',
@@ -12,21 +14,19 @@ const primaryStripItems = [
   'OpenCV',
   'Gemini API',
   'Supabase',
-  'Firebase',
+  'Razorpay',
   'PostgreSQL',
-  'Stable Diffusion',
   'Tailwind CSS',
-  'Vercel',
 ];
 
 const secondaryStripItems = [
-  '12+ Live Systems',
+  '5K+ Zivro Downloads',
+  '15 Live Systems',
   '24 Public GitHub Repos',
   'Product Management',
   'End-to-End Encrypted',
   'BE Artificial Intelligence',
   'Full-Stack & AI',
-  'Ship Fast · Make It Real',
 ];
 
 const StatsTicker = () => {

@@ -14,7 +14,8 @@ const StickyCard = ({ proj, idx, total, scrollYProgress, onSelectProject }) => {
   const targetScale = 1 - (total - 1 - idx) * 0.04;
   const start = idx / total;
   const scale = useTransform(scrollYProgress, [start, 1], [1, targetScale]);
-  const surfaceClass = `stack-card--${idx + 1}`;
+  const variant = (idx % 3) + 1;
+  const surfaceClass = `stack-card--${variant}`;
 
   return (
     <motion.article
@@ -38,9 +39,18 @@ const StickyCard = ({ proj, idx, total, scrollYProgress, onSelectProject }) => {
             <span className="stack-card__meta">{proj.builtIn}</span>
           </div>
 
-          <LivingHeading as="h3" className="stack-card__title" delay={idx * 0.3}>
-            {proj.name}
-          </LivingHeading>
+          <div className="stack-card__title-row">
+            {proj.logo && (
+              <img
+                src={proj.logo}
+                alt={`${proj.name} app logo`}
+                className="stack-card__logo"
+              />
+            )}
+            <LivingHeading as="h3" className="stack-card__title" delay={idx * 0.3}>
+              {proj.name}
+            </LivingHeading>
+          </div>
           <p className="stack-card__desc">{proj.description}</p>
         </div>
 
@@ -63,14 +73,14 @@ const StickyCard = ({ proj, idx, total, scrollYProgress, onSelectProject }) => {
               className="stack-card__inspect slot-trigger"
               onClick={() => onSelectProject?.(proj)}
             >
-              <SlotText light={idx !== 1}>Case Study</SlotText>
+              <SlotText light={variant !== 2}>Case Study</SlotText>
               <FiArrowRight size={14} />
             </button>
 
             <div className="stack-card__links">
               {proj.liveUrl && (
                 <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer" className="stack-card__ext">
-                  Live <FiArrowUpRight size={14} />
+                  {proj.liveLabel || 'Live'} <FiArrowUpRight size={14} />
                 </a>
               )}
               {proj.githubUrl && (
@@ -141,7 +151,7 @@ const ProjectsTerminal = ({ onSelectProject }) => {
               </LivingHeading>
             </div>
             <p className="featured-header__sub">
-              Scroll to stack through three production apps spanning real-time OpenCV detection, encrypted messaging, and Gemini AI triage.
+              Scroll to stack through four production systems spanning 5K+ Play Store hyperlocal commerce, real-time OpenCV detection, encrypted messaging, and Gemini AI triage.
             </p>
           </motion.div>
 

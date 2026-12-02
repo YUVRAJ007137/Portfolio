@@ -74,6 +74,7 @@ export const SoundProvider: React.FC<SoundProviderProps> = ({ children }) => {
   }, [sfxEnabled]);
 
   useEffect(() => {
+    soundEngine.syncBgmPreference(bgmEnabled);
     writeStoredBool(BGM_STORAGE_KEY, bgmEnabled);
     if (audioUnlocked) {
       soundEngine.setBgmEnabled(bgmEnabled);
@@ -82,33 +83,63 @@ export const SoundProvider: React.FC<SoundProviderProps> = ({ children }) => {
     }
   }, [audioUnlocked, bgmEnabled]);
 
-  // First-gesture audio unlock across the whole portfolio (skipping direct BGM toggle so standby->play works intuitively)
+  const bgmEnabledRef = useRef(bgmEnabled);
+  bgmEnabledRef.current = bgmEnabled;
+
+  // Attempt automatic BGM playback on mount + retry cleanly across user-activation gestures if cold-blocked
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
 
-    const handleFirstGesture = (e: Event): void => {
-      if (unlockPendingRef.current || soundEngine.isAudioUnlocked()) return;
-      const target = e.target instanceof HTMLElement ? e.target : null;
-      if (target?.closest('[data-bgm-toggle]')) return;
+    const activationEvents = ['pointerdown', 'pointerup', 'click', 'touchend', 'keydown'] as const;
+
+    const detachActivation = (): void => {
+      for (const evt of activationEvents) {
+        window.removeEventListener(evt, handleActivation, { capture: true });
+      }
+    };
+
+    const tryStartAutoplay = (): void => {
+      if (!bgmEnabledRef.current) return;
+      if (soundEngine.isAudioUnlocked()) {
+        detachActivation();
+        return;
+      }
+      if (unlockPendingRef.current) return;
 
       unlockPendingRef.current = true;
       void soundEngine.unlock().then((unlocked) => {
         unlockPendingRef.current = false;
-        if (unlocked) setAudioUnlocked(true);
+        if (unlocked) {
+          setAudioUnlocked(true);
+          detachActivation();
+        }
       });
     };
+
+    function handleActivation(e: Event): void {
+      if (soundEngine.isAudioUnlocked()) {
+        detachActivation();
+        return;
+      }
+      const target = e.target instanceof HTMLElement ? e.target : null;
+      if (target?.closest('[data-bgm-toggle]')) return;
+      tryStartAutoplay();
+    }
 
     const handleVisibility = (): void => {
       soundEngine.handleVisibilityChange(document.hidden);
     };
 
-    window.addEventListener('pointerdown', handleFirstGesture, { capture: true, passive: true });
-    window.addEventListener('keydown', handleFirstGesture, { capture: true, passive: true });
+    for (const evt of activationEvents) {
+      window.addEventListener(evt, handleActivation, { capture: true, passive: true });
+    }
     document.addEventListener('visibilitychange', handleVisibility);
 
+    // Attempt immediate autoplay right after mount
+    tryStartAutoplay();
+
     return () => {
-      window.removeEventListener('pointerdown', handleFirstGesture, { capture: true });
-      window.removeEventListener('keydown', handleFirstGesture, { capture: true });
+      detachActivation();
       document.removeEventListener('visibilitychange', handleVisibility);
       soundEngine.dispose();
     };
@@ -133,8 +164,8 @@ export const SoundProvider: React.FC<SoundProviderProps> = ({ children }) => {
   }, [ensureUnlocked]);
 
   const toggleBgm = useCallback((): void => {
-    const wasUnlocked = soundEngine.isAudioUnlocked();
-    if (!wasUnlocked) {
+    const isCurrentlyPlaying = soundEngine.isBgmPlaying();
+    if (!isCurrentlyPlaying && !soundEngine.isAudioUnlocked()) {
       setBgmEnabled(true);
       soundEngine.setBgmEnabled(true);
       void soundEngine.unlock().then((unlocked) => {

@@ -9,7 +9,148 @@ export const profile = {
   xHandle: "YSC_137",
 };
 
+export const socialProfiles = [
+  {
+    id: "github",
+    name: "GitHub",
+    shortLabel: "github.com/YUVRAJ007137",
+    commandLabel: "Open GitHub (@YUVRAJ007137)",
+    url: "https://github.com/YUVRAJ007137",
+  },
+  {
+    id: "linkedin",
+    name: "LinkedIn",
+    shortLabel: "linkedin.com/in/yuvraj-chaudhari-tech",
+    commandLabel: "Open LinkedIn Profile",
+    url: "https://www.linkedin.com/in/yuvraj-chaudhari-tech/",
+  },
+  {
+    id: "instagram",
+    name: "Instagram",
+    shortLabel: "instagram.com/yuvraj007c",
+    commandLabel: "Open Instagram (@yuvraj007c)",
+    url: "https://instagram.com/yuvraj007c",
+  },
+  {
+    id: "discord",
+    name: "Discord",
+    shortLabel: "Discord Profile",
+    commandLabel: "Open Discord Profile",
+    url: "https://discord.com/users/1000990816405307434",
+  },
+  {
+    id: "buymeacoffee",
+    name: "Buy Me a Coffee",
+    shortLabel: "buymeacoffee.com/yuvraj_chaudhari_007",
+    commandLabel: "Buy Me a Coffee (Support)",
+    url: "https://buymeacoffee.com/yuvraj_chaudhari_007",
+  },
+  {
+    id: "googledev",
+    name: "Google Dev",
+    shortLabel: "g.dev/yuvrajchaudhari",
+    commandLabel: "Google Developer Profile (g.dev)",
+    url: "https://g.dev/yuvrajchaudhari",
+  },
+  {
+    id: "awsbuilder",
+    name: "AWS Builder",
+    shortLabel: "builder.aws.com/community/@ycbuilds",
+    commandLabel: "AWS Builder Community (@ycbuilds)",
+    url: "https://builder.aws.com/community/@ycbuilds",
+  },
+  {
+    id: "hack2skill",
+    name: "Hack2Skill",
+    shortLabel: "Hack2Skill Public Profile",
+    commandLabel: "Hack2Skill Developer Profile",
+    url: "https://hack2skill.com/dashboard/user_public_profile/?userId=69dfa0e43de08e12831918f8",
+  },
+];
+
 export const projects = [
+  {
+    id: 15,
+    slug: "zivro",
+    name: "Zivro",
+    shortTag: "Hyperlocal App · 5K+ Downloads",
+    metric: "5K+ Play Store Installs",
+    category: "Full-Stack",
+    surface: "light",
+    description:
+      "Production hyperlocal food & grocery delivery platform live on Google Play (5K+ downloads) serving Satana (Nashik), connecting 38+ restaurants, 880+ grocery essentials, kitchens, and delivery riders.",
+    problem:
+      "Tier-3 markets like Satana needed an affordable, low-latency hyperlocal ordering platform with zero doorstep OTP friction, resilient UPI payment recovery, and low DB broadcast overhead.",
+    architecture:
+      "React Native 0.81.5 & Expo SDK 54 (Expo Router v6) client backed by Supabase PostgreSQL (Mumbai region) with RLS, atomic RPCs, Deno Edge Functions, Zustand persisted carts, TanStack Query v5, and user-scoped Realtime channels.",
+    highlights: [
+      "5K+ Play Store downloads powering 38+ partner restaurants & 880+ curated grocery SKUs live in Satana",
+      "Unified 4-role ecosystem: Customer ordering, Hotel Kitchen siren dashboard, Rider dispatch, and Super Admin console",
+      "Scoped Realtime channels (customer_id=eq.user.id) stopping broadcast storms for 95% database memory relief",
+      "Idempotent Deno Edge Functions + Razorpay E.164 phone sanitization, UPI intent routing & cart-safe payment failover",
+      "On-device 1:1 / 16:9 image cropper compressing uploads under 150 KB plus zero-downtime Expand & Contract DB rules",
+    ],
+    systemDesign: {
+      scale: [
+        { label: "Play Store", value: "5,000+ Downloads" },
+        { label: "Partner Kitchens", value: "38+ Restaurants" },
+        { label: "Grocery Catalog", value: "880+ Essentials" },
+        { label: "Release Track", value: "v1.0.5 Live → v1.0.6" },
+      ],
+      surfaces: [
+        {
+          role: "Customers",
+          detail: "38+ restaurants, 880+ groceries, 1-tap PhonePe/GPay/Paytm UPI or COD & live order timeline.",
+        },
+        {
+          role: "Hotel Partners",
+          detail: "Looping incoming order siren alert, menu manager, accept/reject controls & revenue calendars.",
+        },
+        {
+          role: "Rider Fleet",
+          detail: "Broadcast-free spatial order claiming, turn-by-turn navigation & direct customer call.",
+        },
+        {
+          role: "Super Admin",
+          detail: "Platform analytics, restaurant approvals, commission rates, banners & remote config.",
+        },
+      ],
+      pillars: [
+        {
+          title: "Atomic Backend & Idempotent Checkout",
+          summary:
+            "Mumbai-region Supabase PostgreSQL enforces Row-Level Security (RLS) while Deno Edge Functions create idempotent Razorpay orders and validate payments authoritatively via atomic RPC (confirm_paid_order).",
+        },
+        {
+          title: "Scoped Realtime Channels (95% DB Relief)",
+          summary:
+            "Replaced global broadcast listeners with customer-scoped channels (customer_id=eq.user.id) paired with TanStack React Query v5 caching, eliminating database memory saturation.",
+        },
+        {
+          title: "Razorpay E.164 Sanitization & 1-Tap Failover",
+          summary:
+            "Formats contacts cleanly to +91 E.164 to prevent bank lookup errors, prioritizes native UPI apps, persists carts across OS switches via Zustand + AsyncStorage (zivro-cart-v1), and surfaces PaymentFailureBottomSheet retries.",
+        },
+        {
+          title: "On-Device Media Pipeline & Doorstep Simplicity",
+          summary:
+            "Custom PanResponder cropper (1:1 & 16:9) + expo-image-manipulator compresses images under 150 KB before upload; deliveries complete with 1-tap rider confirmation (no SMS OTP friction).",
+        },
+        {
+          title: "Zero-Downtime Expand & Contract Rule",
+          summary:
+            "Strict additive-only SQL migrations (ADD COLUMN IF NOT EXISTS) and appended nullable RPC parameters keep active v1.0.5 APK customers running cleanly alongside v1.0.6 deployments.",
+        },
+      ],
+    },
+    stack: ["React Native", "Expo Router", "TypeScript", "Supabase", "Razorpay", "Zustand", "React Query"],
+    builtIn: "Live · v1.0.6",
+    liveUrl: "https://play.google.com/store/apps/details?id=com.food.zivro&pcampaignid=web_share",
+    liveLabel: "Play Store",
+    logo: "/zivro-logo.jpg",
+    pin: true,
+    mockupType: "zivro",
+  },
   {
     id: 1,
     slug: "violence-detection-system",
@@ -396,7 +537,7 @@ export const skillGroups = [
   },
   {
     title: "Product, Mobile & Tooling",
-    items: ["Product Management", "Flutter", "Dart", "Git", "Vite", "Vercel", "Android Studio"],
+    items: ["Product Management", "React Native", "Expo Router", "Razorpay", "Flutter", "Dart", "Git", "Android Studio"],
   },
 ];
 

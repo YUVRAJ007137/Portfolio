@@ -136,13 +136,30 @@
   opacity: 0.82;
 }
 
+.stack-card__title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.stack-card__logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  object-fit: cover;
+  background: #0d0f14;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  flex-shrink: 0;
+}
+
 .stack-card__title {
   font-family: var(--font-display);
   font-size: clamp(26px, 2.7vw, 36px);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.025em;
-  margin-bottom: 12px;
 }
 
 .stack-card__desc {

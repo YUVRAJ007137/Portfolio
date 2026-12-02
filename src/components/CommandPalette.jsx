@@ -14,7 +14,7 @@ import {
   FiVolumeX,
   FiX,
 } from 'react-icons/fi';
-import { profile, projects } from '../data/portfolioData';
+import { profile, projects, socialProfiles } from '../data/portfolioData';
 import { themes } from '../data/themes';
 import { useSound } from '../context/SoundContext';
 import './CommandPalette.css';
@@ -81,6 +81,15 @@ const CommandPalette = ({ isOpen, onClose, onSelectProject, theme, onSelectTheme
       },
     ];
 
+    const profileLinkItems = socialProfiles.map((s) => ({
+      id: `link-${s.id}`,
+      group: 'Links',
+      label: s.commandLabel,
+      hint: 'External',
+      icon: 'external',
+      action: () => window.open(s.url, '_blank', 'noopener,noreferrer'),
+    }));
+
     const quickActions = [
       {
         id: 'copy-email',
@@ -96,22 +105,7 @@ const CommandPalette = ({ isOpen, onClose, onSelectProject, theme, onSelectTheme
           setTimeout(() => setCopied(false), 1800);
         },
       },
-      {
-        id: 'github',
-        group: 'Links',
-        label: 'Open GitHub (@YUVRAJ007137)',
-        hint: 'External',
-        icon: 'external',
-        action: () => window.open(`https://github.com/${profile.githubUsername}`, '_blank', 'noopener,noreferrer'),
-      },
-      {
-        id: 'linkedin',
-        group: 'Links',
-        label: 'Open LinkedIn Profile',
-        hint: 'External',
-        icon: 'external',
-        action: () => window.open('https://www.linkedin.com/in/yuvraj-chaudhari-tech/', '_blank', 'noopener,noreferrer'),
-      },
+      ...profileLinkItems,
     ];
 
     return [...navItems, ...projectItems, ...themeItems, ...audioItems, ...quickActions];

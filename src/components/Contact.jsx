@@ -4,30 +4,17 @@ import {
   FiArrowUpRight,
   FiCheck,
   FiCopy,
-  FiGithub,
-  FiInstagram,
-  FiLinkedin,
   FiMail,
   FiSend,
 } from 'react-icons/fi';
-import { FaDiscord } from 'react-icons/fa';
-import { SiBuymeacoffee, SiGoogle } from 'react-icons/si';
-import { profile } from '../data/portfolioData';
+import { profile, socialProfiles } from '../data/portfolioData';
+import SocialIcon from './SocialIcon';
 import ViewfinderBox from './ViewfinderBox';
 import SlotText from './SlotText';
 import { LivingHeading, Tilt3DCard } from './MotionPrimitives';
 import './Contact.css';
 
 const topics = ['Internship', 'AI System', 'Full-Stack Build', 'Collaboration'];
-
-const socials = [
-  { name: 'GitHub', url: 'https://github.com/YUVRAJ007137', icon: <FiGithub size={16} /> },
-  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/yuvraj-chaudhari-tech/', icon: <FiLinkedin size={16} /> },
-  { name: 'Instagram', url: 'https://instagram.com/yuvraj007c', icon: <FiInstagram size={16} /> },
-  { name: 'Discord', url: 'https://discord.com/users/1000990816405307434', icon: <FaDiscord size={16} /> },
-  { name: 'Buy Me a Coffee', url: 'https://buymeacoffee.com/yuvraj_chaudhari_007', icon: <SiBuymeacoffee size={15} /> },
-  { name: 'Google Dev', url: 'https://g.dev/yuvrajchaudhari', icon: <SiGoogle size={14} /> },
-];
 
 const Contact = () => {
   const [copied, setCopied] = useState(false);
@@ -105,9 +92,9 @@ const Contact = () => {
           </div>
 
           <div className="contact-socials">
-            {socials.map((s, idx) => (
+            {socialProfiles.map((s, idx) => (
               <a
-                key={s.name}
+                key={s.id}
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -116,7 +103,7 @@ const Contact = () => {
                 aria-label={s.name}
                 title={s.name}
               >
-                {s.icon}
+                <SocialIcon id={s.id} size={16} />
                 <span>{s.name}</span>
                 <FiArrowUpRight size={13} />
               </a>

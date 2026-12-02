@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FiGithub, FiInstagram, FiLinkedin, FiMail } from 'react-icons/fi';
-import { FaDiscord } from 'react-icons/fa';
-import { profile } from '../data/portfolioData';
+import { FiMail } from 'react-icons/fi';
+import { profile, socialProfiles } from '../data/portfolioData';
+import SocialIcon from './SocialIcon';
 import './Footer.css';
+
+const connectIds = new Set(['github', 'googledev', 'awsbuilder', 'hack2skill', 'buymeacoffee']);
 
 const Footer = () => {
   return (
@@ -19,20 +21,20 @@ const Footer = () => {
               Full-Stack &amp; AI Engineer shipping fast, functional software from Maharashtra, India.
             </p>
             <div className="footer-icons">
-              <a href="https://github.com/YUVRAJ007137" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <FiGithub size={16} />
-              </a>
-              <a href="https://www.linkedin.com/in/yuvraj-chaudhari-tech/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <FiLinkedin size={16} />
-              </a>
-              <a href="https://instagram.com/yuvraj007c" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <FiInstagram size={16} />
-              </a>
-              <a href="https://discord.com/users/1000990816405307434" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-                <FaDiscord size={16} />
-              </a>
-              <a href={`mailto:${profile.email}`} aria-label="Email">
-                <FiMail size={16} />
+              {socialProfiles.map((s) => (
+                <a
+                  key={s.id}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.name}
+                  title={s.name}
+                >
+                  <SocialIcon id={s.id} size={16} />
+                </a>
+              ))}
+              <a href={`mailto:${profile.email}`} aria-label="Email" title="Email">
+                <FiMail size={16} aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -56,8 +58,14 @@ const Footer = () => {
           <div className="footer-col">
             <h4>Connect</h4>
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <a href="https://github.com/YUVRAJ007137" target="_blank" rel="noopener noreferrer">github.com/YUVRAJ007137</a>
             <a href="https://x.com/YSC_137" target="_blank" rel="noopener noreferrer">x.com/YSC_137</a>
+            {socialProfiles
+              .filter((s) => connectIds.has(s.id))
+              .map((s) => (
+                <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.shortLabel}
+                </a>
+              ))}
           </div>
         </div>
 

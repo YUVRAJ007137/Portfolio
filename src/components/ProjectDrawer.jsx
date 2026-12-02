@@ -35,7 +35,16 @@ const ProjectDrawer = ({ project, onClose }) => {
         </div>
 
         <div className="drawer-content" data-lenis-prevent>
-          <h2 className="drawer-title">{project.name}</h2>
+          <div className="drawer-title-row">
+            {project.logo && (
+              <img
+                src={project.logo}
+                alt={`${project.name} app logo`}
+                className="drawer-logo"
+              />
+            )}
+            <h2 className="drawer-title">{project.name}</h2>
+          </div>
           <p className="drawer-lead">{project.description}</p>
 
           {project.mockupType && (
@@ -78,6 +87,55 @@ const ProjectDrawer = ({ project, onClose }) => {
             <p>{project.architecture}</p>
           </div>
 
+          {project.systemDesign && (
+            <>
+              {project.systemDesign.scale && (
+                <div className="drawer-block">
+                  <h3>Production Scale</h3>
+                  <div className="drawer-scale-grid">
+                    {project.systemDesign.scale.map((item) => (
+                      <div key={item.label} className="drawer-scale-card">
+                        <small>{item.label}</small>
+                        <strong>{item.value}</strong>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {project.systemDesign.surfaces && (
+                <div className="drawer-block">
+                  <h3>Multi-Role Surfaces</h3>
+                  <div className="drawer-surfaces">
+                    {project.systemDesign.surfaces.map((surface) => (
+                      <div key={surface.role} className="drawer-surface-item">
+                        <strong>{surface.role}</strong>
+                        <p>{surface.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {project.systemDesign.pillars && (
+                <div className="drawer-block">
+                  <h3>System Design &amp; Reliability</h3>
+                  <div className="drawer-pillars">
+                    {project.systemDesign.pillars.map((pillar, idx) => (
+                      <div key={pillar.title} className="drawer-pillar">
+                        <div className="drawer-pillar__head">
+                          <span className="drawer-pillar__num">0{idx + 1}</span>
+                          <strong>{pillar.title}</strong>
+                        </div>
+                        <p>{pillar.summary}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+
           {project.highlights && (
             <div className="drawer-block">
               <h3>Engineering Highlights</h3>
@@ -108,7 +166,7 @@ const ProjectDrawer = ({ project, onClose }) => {
                 rel="noopener noreferrer"
                 className="cta-primary slot-trigger drawer-cta"
               >
-                <SlotText light>Open Live Demo</SlotText>
+                <SlotText light>{project.liveLabel ? `Open on ${project.liveLabel}` : 'Open Live Demo'}</SlotText>
                 <FiArrowUpRight size={15} />
               </a>
             </span>

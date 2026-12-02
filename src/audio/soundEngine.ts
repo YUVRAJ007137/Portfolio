@@ -37,6 +37,7 @@ class PortfolioSoundEngine {
   private bgmEnabled = true;
   private bgmPlaying = false;
   private audioUnlocked = false;
+  private startPromise: Promise<boolean> | null = null;
   private fadeRafId: number | null = null;
   private onStateChange: (() => void) | null = null;
 
@@ -69,12 +70,18 @@ class PortfolioSoundEngine {
 
     const audio = new Audio(BGM_SRC);
     audio.loop = true;
-    audio.preload = 'none';
+    audio.preload = 'auto';
     audio.volume = 0;
 
     audio.addEventListener('error', () => {
       this.bgmPlaying = false;
       this.cancelFade();
+      this.notify();
+    });
+
+    audio.addEventListener('playing', () => {
+      this.audioUnlocked = true;
+      this.bgmPlaying = true;
       this.notify();
     });
 
@@ -137,13 +144,11 @@ class PortfolioSoundEngine {
 
   public async unlock(): Promise<boolean> {
     if (typeof window === 'undefined') return false;
-    this.audioUnlocked = true;
     this.ensureClickPool();
     if (this.bgmEnabled && !this.bgmPlaying) {
-      await this.startBgm();
-    } else {
-      this.notify();
+      return this.startBgm();
     }
+    this.notify();
     return this.audioUnlocked;
   }
 
@@ -187,6 +192,10 @@ class PortfolioSoundEngine {
     this.playCameraClip(TACTILE_CLICK_VOLUME);
   }
 
+  public syncBgmPreference(enabled: boolean): void {
+    this.bgmEnabled = enabled;
+  }
+
   public setBgmEnabled(enabled: boolean): void {
     this.bgmEnabled = enabled;
     if (enabled) {
@@ -196,21 +205,38 @@ class PortfolioSoundEngine {
     }
   }
 
-  public async startBgm(): Promise<void> {
+  public async startBgm(): Promise<boolean> {
     const audio = this.ensureBgmAudio();
-    if (!audio || !this.bgmEnabled) return;
+    if (!audio || !this.bgmEnabled) return false;
+    if (this.bgmPlaying && !audio.paused) return true;
+    if (this.startPromise) return this.startPromise;
 
-    try {
-      audio.volume = Math.max(0.01, audio.volume);
-      await audio.play();
-      this.audioUnlocked = true;
-      this.bgmPlaying = true;
-      this.fadeBgmTo(BGM_TARGET_VOLUME, 900);
-      this.notify();
-    } catch {
-      this.bgmPlaying = false;
-      this.notify();
-    }
+    this.startPromise = (async (): Promise<boolean> => {
+      try {
+        audio.volume = Math.max(0.01, audio.volume);
+        await audio.play();
+        if (!this.bgmEnabled) {
+          audio.pause();
+          audio.volume = 0;
+          this.bgmPlaying = false;
+          this.notify();
+          return false;
+        }
+        this.audioUnlocked = true;
+        this.bgmPlaying = true;
+        this.fadeBgmTo(BGM_TARGET_VOLUME, 900);
+        this.notify();
+        return true;
+      } catch {
+        this.bgmPlaying = false;
+        this.notify();
+        return false;
+      } finally {
+        this.startPromise = null;
+      }
+    })();
+
+    return this.startPromise;
   }
 
   public stopBgm(): void {

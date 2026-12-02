@@ -1,8 +1,63 @@
 import React from 'react';
-import { FiActivity, FiLock, FiShield, FiZap } from 'react-icons/fi';
+import { FiActivity, FiLock, FiShield, FiShoppingBag, FiZap } from 'react-icons/fi';
 import './ProjectMockup.css';
 
 const ProjectMockup = ({ type }) => {
+  if (type === 'zivro') {
+    return (
+      <div className="mockup mockup--zivro" aria-hidden="true">
+        <div className="mockup__topbar">
+          <span className="mockup__dots">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="mockup__zivro-brand">
+            <img src="/zivro-logo.jpg" alt="" className="mockup__zivro-icon" />
+            <span className="mockup__url">zivro // supabase-mumbai-prod</span>
+          </span>
+          <span className="mockup__pill mockup__pill--green">
+            <FiShoppingBag size={11} /> 5K+ PLAY STORE
+          </span>
+        </div>
+
+        <div className="mockup__zivro-body">
+          <div className="mockup__zivro-roles">
+            <div className="mockup__zivro-node">
+              <strong>Customer</strong>
+              <small>RN 0.81 · UPI / COD</small>
+            </div>
+            <div className="mockup__zivro-node">
+              <strong>38+ Kitchens</strong>
+              <small>Siren Order Desk</small>
+            </div>
+            <div className="mockup__zivro-node">
+              <strong>Rider Fleet</strong>
+              <small>Spatial Dispatch</small>
+            </div>
+            <div className="mockup__zivro-node">
+              <strong>Super Admin</strong>
+              <small>Analytics · Config</small>
+            </div>
+          </div>
+
+          <div className="mockup__zivro-bus">
+            <span>Zustand zivro-cart-v1</span>
+            <i aria-hidden="true">→</i>
+            <span>Scoped Realtime (-95% DB)</span>
+            <i aria-hidden="true">→</i>
+            <span>Deno + Razorpay RPC</span>
+          </div>
+
+          <div className="mockup__telemetry mockup__zivro-foot">
+            <span>880+ GROCERY SKUS · SATANA</span>
+            <span>EXPAND &amp; CONTRACT v1.0.6</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (type === 'cv') {
     return (
       <div className="mockup mockup--cv" aria-hidden="true">
