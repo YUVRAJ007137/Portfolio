@@ -1,9 +1,44 @@
 import React from 'react';
-import { FiActivity, FiLock, FiShield, FiShoppingBag, FiZap } from 'react-icons/fi';
+import { FiActivity, FiCast, FiLock, FiShield, FiShoppingBag, FiZap } from 'react-icons/fi';
 import './ProjectMockup.css';
 
+const SYSTEM_MOCKUPS = {
+  zivro: {
+    logo: '/zivro-logo.jpg',
+    url: 'zivro // supabase-mumbai-prod',
+    pillClass: 'mockup__pill--green',
+    PillIcon: FiShoppingBag,
+    pillText: '5K+ PLAY STORE',
+    nodes: [
+      { title: 'Customer', detail: 'RN 0.81 · UPI / COD' },
+      { title: '38+ Kitchens', detail: 'Siren Order Desk' },
+      { title: 'Rider Fleet', detail: 'Spatial Dispatch' },
+      { title: 'Super Admin', detail: 'Analytics · Config' },
+    ],
+    bus: ['Zustand zivro-cart-v1', 'Scoped Realtime (-95% DB)', 'Deno + Razorpay RPC'],
+    footer: ['880+ GROCERY SKUS · SATANA', 'EXPAND & CONTRACT v1.0.6'],
+  },
+  vyrox: {
+    logo: '/vyrox-logo.jpg',
+    url: 'vyrox // webrtc-lan-host',
+    pillClass: 'mockup__pill--blue',
+    PillIcon: FiCast,
+    pillText: 'MS STORE · MSIX',
+    nodes: [
+      { title: 'Host · WebView2', detail: 'asyncio · aiohttp · Tray' },
+      { title: 'GPU · NVENC / QSV', detail: 'PyAV · FFmpeg H.264' },
+      { title: 'QR · Zero-Install', detail: 'segno · Any Browser' },
+      { title: 'Room · Sync + Chat', detail: 'Subtitles · PIN · yt-dlp' },
+    ],
+    bus: ['Local Media File', 'aiortc WebRTC LAN', 'Synced Browser Viewers'],
+    footer: ['ZERO CLOUD · 0 MB UPLOAD', 'WIFI WATCH-PARTY · MSIX'],
+  },
+};
+
 const ProjectMockup = ({ type }) => {
-  if (type === 'zivro') {
+  const systemConfig = SYSTEM_MOCKUPS[type];
+  if (systemConfig) {
+    const { PillIcon } = systemConfig;
     return (
       <div className="mockup mockup--zivro" aria-hidden="true">
         <div className="mockup__topbar">
@@ -13,45 +48,37 @@ const ProjectMockup = ({ type }) => {
             <i />
           </span>
           <span className="mockup__zivro-brand">
-            <img src="/zivro-logo.jpg" alt="" className="mockup__zivro-icon" />
-            <span className="mockup__url">zivro // supabase-mumbai-prod</span>
+            <img src={systemConfig.logo} alt="" className="mockup__zivro-icon" />
+            <span className="mockup__url">{systemConfig.url}</span>
           </span>
-          <span className="mockup__pill mockup__pill--green">
-            <FiShoppingBag size={11} /> 5K+ PLAY STORE
+          <span className={`mockup__pill ${systemConfig.pillClass}`}>
+            <PillIcon size={11} /> {systemConfig.pillText}
           </span>
         </div>
 
         <div className="mockup__zivro-body">
           <div className="mockup__zivro-roles">
-            <div className="mockup__zivro-node">
-              <strong>Customer</strong>
-              <small>RN 0.81 · UPI / COD</small>
-            </div>
-            <div className="mockup__zivro-node">
-              <strong>38+ Kitchens</strong>
-              <small>Siren Order Desk</small>
-            </div>
-            <div className="mockup__zivro-node">
-              <strong>Rider Fleet</strong>
-              <small>Spatial Dispatch</small>
-            </div>
-            <div className="mockup__zivro-node">
-              <strong>Super Admin</strong>
-              <small>Analytics · Config</small>
-            </div>
+            {systemConfig.nodes.map((node) => (
+              <div key={node.title} className="mockup__zivro-node">
+                <strong>{node.title}</strong>
+                <small>{node.detail}</small>
+              </div>
+            ))}
           </div>
 
           <div className="mockup__zivro-bus">
-            <span>Zustand zivro-cart-v1</span>
-            <i aria-hidden="true">→</i>
-            <span>Scoped Realtime (-95% DB)</span>
-            <i aria-hidden="true">→</i>
-            <span>Deno + Razorpay RPC</span>
+            {systemConfig.bus.map((step, idx) => (
+              <React.Fragment key={step}>
+                {idx > 0 && <i aria-hidden="true">→</i>}
+                <span>{step}</span>
+              </React.Fragment>
+            ))}
           </div>
 
           <div className="mockup__telemetry mockup__zivro-foot">
-            <span>880+ GROCERY SKUS · SATANA</span>
-            <span>EXPAND &amp; CONTRACT v1.0.6</span>
+            {systemConfig.footer.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
           </div>
         </div>
       </div>

@@ -70,6 +70,12 @@
   border: 1px solid rgba(34, 197, 94, 0.35);
 }
 
+.mockup__pill--blue {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+}
+
 .mockup__pill--accent {
   background: rgba(var(--accent-rgb), 0.18);
   color: var(--accent-bright);

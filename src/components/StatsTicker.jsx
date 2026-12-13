@@ -10,6 +10,8 @@ const primaryStripItems = [
   'TypeScript',
   'Python',
   'Three.js',
+  'WebRTC',
+  'FFmpeg',
   'Flutter',
   'OpenCV',
   'Gemini API',
@@ -21,7 +23,8 @@ const primaryStripItems = [
 
 const secondaryStripItems = [
   '5K+ Zivro Downloads',
-  '15 Live Systems',
+  'VYROX on MS Store',
+  '16 Live Systems',
   '24 Public GitHub Repos',
   'Product Management',
   'End-to-End Encrypted',

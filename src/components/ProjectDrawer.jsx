@@ -4,6 +4,23 @@ import ProjectMockup from './ProjectMockup';
 import SlotText from './SlotText';
 import './ProjectDrawer.css';
 
+const DrawerCardGrid = ({ title, items }) => {
+  if (!items?.length) return null;
+  return (
+    <div className="drawer-block">
+      <h3>{title}</h3>
+      <div className="drawer-surfaces">
+        {items.map((item) => (
+          <div key={item.title} className="drawer-surface-item">
+            <strong>{item.title}</strong>
+            <p>{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const ProjectDrawer = ({ project, onClose }) => {
   useEffect(() => {
     if (!project) return;
@@ -91,7 +108,7 @@ const ProjectDrawer = ({ project, onClose }) => {
             <>
               {project.systemDesign.scale && (
                 <div className="drawer-block">
-                  <h3>Production Scale</h3>
+                  <h3>{project.systemDesign.scaleTitle || 'Production Scale'}</h3>
                   <div className="drawer-scale-grid">
                     {project.systemDesign.scale.map((item) => (
                       <div key={item.label} className="drawer-scale-card">
@@ -103,23 +120,14 @@ const ProjectDrawer = ({ project, onClose }) => {
                 </div>
               )}
 
-              {project.systemDesign.surfaces && (
-                <div className="drawer-block">
-                  <h3>Multi-Role Surfaces</h3>
-                  <div className="drawer-surfaces">
-                    {project.systemDesign.surfaces.map((surface) => (
-                      <div key={surface.role} className="drawer-surface-item">
-                        <strong>{surface.role}</strong>
-                        <p>{surface.detail}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+              <DrawerCardGrid
+                title={project.systemDesign.surfacesTitle || 'Multi-Role Surfaces'}
+                items={project.systemDesign.surfaces?.map((s) => ({ title: s.role, detail: s.detail }))}
+              />
 
               {project.systemDesign.pillars && (
                 <div className="drawer-block">
-                  <h3>System Design &amp; Reliability</h3>
+                  <h3>{project.systemDesign.pillarsTitle || 'System Design & Reliability'}</h3>
                   <div className="drawer-pillars">
                     {project.systemDesign.pillars.map((pillar, idx) => (
                       <div key={pillar.title} className="drawer-pillar">
@@ -133,6 +141,11 @@ const ProjectDrawer = ({ project, onClose }) => {
                   </div>
                 </div>
               )}
+
+              <DrawerCardGrid
+                title="System Architecture & Tooling Stack"
+                items={project.systemDesign.techGroups?.map((g) => ({ title: g.category, detail: g.items }))}
+              />
             </>
           )}
 

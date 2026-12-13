@@ -151,7 +151,7 @@ const ProjectsTerminal = ({ onSelectProject }) => {
               </LivingHeading>
             </div>
             <p className="featured-header__sub">
-              Scroll to stack through four production systems spanning 5K+ Play Store hyperlocal commerce, real-time OpenCV detection, encrypted messaging, and Gemini AI triage.
+              Scroll to stack through five production systems spanning 5K+ Play Store hyperlocal commerce, Microsoft Store WebRTC streaming, real-time OpenCV detection, encrypted messaging, and Gemini AI triage.
             </p>
           </motion.div>
 

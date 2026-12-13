@@ -152,6 +152,109 @@ export const projects = [
     mockupType: "zivro",
   },
   {
+    id: 16,
+    slug: "vyrox",
+    name: "VYROX",
+    shortTag: "Wi-Fi Watch-Party",
+    metric: "Microsoft Store · MSIX",
+    category: "Systems",
+    surface: "accent",
+    description:
+      "A lightweight Windows desktop app (live on the Microsoft Store) that streams local video and audio files straight from your PC to phones, tablets, and laptops on the same Wi-Fi—with synced playback, subtitles, and chat right in any browser.",
+    problem:
+      "Watching movies or videos together on the same Wi-Fi usually means crowding around one laptop screen or waiting to copy large files across devices. VYROX turns a Windows PC into a zero-upload local streaming host—no accounts, no cloud uploads, and nothing for viewers to install.",
+    architecture:
+      "Drop a media file into the frameless Edge WebView2 (pywebview) dark desktop UI and share the local URL or segno QR code: an asyncio + aiohttp host streams hardware-accelerated PyAV / FFmpeg (h264_nvenc / QuickSync / AMF) media over LAN WebRTC (aiortc) to any browser with synced controls, subtitles, and chat.",
+    highlights: [
+      "Instant local Wi-Fi streaming over WebRTC (aiortc) without copying files or using internet bandwidth",
+      "GPU hardware H.264 encoding (NVIDIA NVENC / QuickSync / AMF with CPU fallback) & multi-threaded decoding",
+      "Zero-install browser guest player via URL or QR code with synced play/pause/seek, sidecar/embedded subtitles & multi-track audio",
+      "Granular room & host controls: playback permissions (first-joiner, host-only, open), optional PINs, viewer limits, kick/ban, telemetry & emoji chat",
+      "Drag-and-drop playlist queue, local library indexing, resume-playback memory, yt-dlp downloader, firewall helper & Microsoft Store MSIX release",
+    ],
+    systemDesign: {
+      scaleTitle: "Distribution & Runtime",
+      scale: [
+        { label: "Distribution", value: "Microsoft Store (MSIX)" },
+        { label: "Transport", value: "WebRTC (aiortc) · LAN" },
+        { label: "Video Encode", value: "NVENC / QSV / AMF" },
+        { label: "Viewer Client", value: "Zero-Install Browser" },
+      ],
+      surfacesTitle: "System & Experience Layers",
+      surfaces: [
+        {
+          role: "Windows Desktop Host",
+          detail: "Custom frameless Edge WebView2 (pywebview) dark UI with pystray system tray control, drag-and-drop loading & Windows Firewall helper.",
+        },
+        {
+          role: "Zero-Install Browser Viewers",
+          detail: "Phones, tablets, and laptops join via local URL or segno QR code with synchronized playback, sidecar/embedded subtitles & multi-track audio.",
+        },
+        {
+          role: "Room Governance & Chat",
+          detail: "Configurable playback locks (first-joiner, host-only, open), optional PINs, viewer caps, kick/ban controls, psutil quality telemetry & emoji chat.",
+        },
+        {
+          role: "Queue, Library & Downloader",
+          detail: "Drag-and-drop playlist management, local library indexing, resume-playback memory & integrated yt-dlp media link downloader.",
+        },
+      ],
+      pillarsTitle: "System Design & Media Pipeline",
+      pillars: [
+        {
+          title: "Instant Local Wi-Fi WebRTC Streaming",
+          summary:
+            "Streams local video and audio in real time over WebRTC (aiortc) coordinated by Python asyncio and aiohttp directly across the LAN—zero file copying, zero cloud storage, and zero internet upload usage.",
+        },
+        {
+          title: "Hardware-Accelerated Encoding & Decode",
+          summary:
+            "PyAV / FFmpeg automatically utilizes GPU H.264 hardware encoders (NVIDIA h264_nvenc, Intel QuickSync, AMD AMF with automatic CPU fallback) and multi-threaded decoding for smooth, low-latency playback.",
+        },
+        {
+          title: "Zero-Install Viewer Synchronization",
+          summary:
+            "Viewers open the local URL or scan a segno QR code from any mobile or desktop browser to share synchronized play/pause/seek state, live sidecar or embedded subtitles, and multi-track audio switching.",
+        },
+        {
+          title: "Room Access, Moderation & Live Telemetry",
+          summary:
+            "Hosts control session governance (host-only, first-joiner, or open playback), optional PIN gates, viewer capacity caps, kick/ban enforcement, live psutil connection telemetry, and built-in chat with emoji reactions.",
+        },
+        {
+          title: "Queue Indexing, Downloader & Windows MSIX",
+          summary:
+            "Combines drag-and-drop queues, local media library indexing, resume-playback memory, and a yt-dlp downloader inside a PyInstaller / Inno Setup / verified pytest codebase shipped via Windows MSIX to the Microsoft Store.",
+        },
+      ],
+      techGroups: [
+        {
+          category: "Core & Streaming",
+          items: "Python, aiohttp, aiortc (WebRTC), PyAV / FFmpeg (h264_nvenc), asyncio",
+        },
+        {
+          category: "Desktop UI & Frontend",
+          items: "Edge WebView2 (pywebview), HTML, CSS, Vanilla JavaScript, pystray",
+        },
+        {
+          category: "Tooling & Utilities",
+          items: "yt-dlp, segno (QR), psutil (telemetry), pytest",
+        },
+        {
+          category: "Packaging & Distribution",
+          items: "PyInstaller, Inno Setup, Windows MSIX (Microsoft Store)",
+        },
+      ],
+    },
+    stack: ["Python", "WebRTC (aiortc)", "aiohttp", "PyAV / FFmpeg", "NVENC", "WebView2", "yt-dlp", "Windows MSIX"],
+    builtIn: "Live · MSIX",
+    liveUrl: "https://apps.microsoft.com/store/detail/9N64DKCNZ7HZ?cid=DevShareMCLPCS",
+    liveLabel: "Microsoft Store",
+    logo: "/vyrox-logo.jpg",
+    pin: true,
+    mockupType: "vyrox",
+  },
+  {
     id: 1,
     slug: "violence-detection-system",
     name: "Violence Detection System",
