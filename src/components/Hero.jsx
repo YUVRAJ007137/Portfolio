@@ -2,12 +2,11 @@ import React, { Component, Suspense, lazy, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { FiArrowRight, FiCheck, FiCopy } from 'react-icons/fi';
-import { SiNextdotjs, SiPython, SiReact, SiTypescript } from 'react-icons/si';
 import { profile } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
 import CameraFallback from './camera/CameraFallback';
-import ViewfinderBox from './ViewfinderBox';
 import SlotText from './SlotText';
+import './camera/CameraScene.css';
 import './Hero.css';
 
 const LazyCameraScene = lazy(() => import('./camera/CameraScene'));
@@ -55,7 +54,7 @@ const Hero = ({ onOpenPalette }) => {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard?.writeText(profile.email);
+      await navigator.clipboard.writeText(profile.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -103,43 +102,24 @@ const Hero = ({ onOpenPalette }) => {
         {/* Left Editorial Column */}
         <div className="hero__left">
           <motion.div
-            className="hero__status live-hover-pill"
+            className="hero__status"
             initial={{ opacity: 0, y: -14, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="hero__status-dot" aria-hidden="true" />
-            <span>Available for AI &amp; Full-Stack Internships</span>
+            <span>Open to internships</span>
           </motion.div>
 
           <motion.h1
-            className="hero__title living-heading"
+            className="hero__title"
             variants={headlineContainer}
             initial="hidden"
             animate="show"
           >
+            <motion.span className="hero__word" variants={headlineWord}>Yuvraj</motion.span>{' '}
             <motion.span className="hero__word" variants={headlineWord}>
-              <span className="living-word" style={{ '--word-delay': '0s' }}>Building</span>
-            </motion.span>{' '}
-            <motion.span className="hero__word" variants={headlineWord}>
-              <span className="living-word living-word--el" style={{ '--word-delay': '0.28s' }}>
-                <ViewfinderBox>Intelligent</ViewfinderBox>
-              </span>
-            </motion.span>
-            <br />
-            <motion.span className="hero__word" variants={headlineWord}>
-              <span className="living-word" style={{ '--word-delay': '0.56s' }}>Software</span>
-            </motion.span>{' '}
-            <motion.span className="hero__word" variants={headlineWord}>
-              <span className="living-word" style={{ '--word-delay': '0.84s' }}>That</span>
-            </motion.span>{' '}
-            <motion.span className="hero__word" variants={headlineWord}>
-              <span className="living-word" style={{ '--word-delay': '1.12s' }}>Ships</span>
-            </motion.span>{' '}
-            <motion.span className="hero__word" variants={headlineWord}>
-              <span className="living-word" style={{ '--word-delay': '1.4s' }}>
-                Fast.<span className="hero__cursor" aria-hidden="true">_</span>
-              </span>
+              Chaudhari<span className="hero__period" aria-hidden="true">.</span>
             </motion.span>
           </motion.h1>
 
@@ -149,7 +129,8 @@ const Hero = ({ onOpenPalette }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
           >
-            I&apos;m Yuvraj Chaudhari, a full-stack developer and AI engineering student based between Chalisgaon and Mumbai. I build practical web apps, vision systems, and products from scratch.
+            Full-stack developer<br />
+            &amp; AI engineering student.
           </motion.p>
 
           <motion.div
@@ -169,38 +150,12 @@ const Hero = ({ onOpenPalette }) => {
               type="button"
               className="hero__secondary-btn"
               onClick={handleCopyEmail}
+              aria-live="polite"
+              title="Copy email address"
             >
               {copied ? <FiCheck size={15} className="hero__btn-ok" /> : <FiCopy size={15} />}
               <span>{copied ? 'Email Copied' : profile.email}</span>
             </button>
-
-            <div className="hero__stack-row" aria-label="Core stack">
-              <span className="live-hover-pill" style={{ '--pill-delay': '0s' }} title="React"><SiReact size={15} /></span>
-              <span className="live-hover-pill" style={{ '--pill-delay': '0.5s' }} title="TypeScript"><SiTypescript size={13} /></span>
-              <span className="live-hover-pill" style={{ '--pill-delay': '1s' }} title="Next.js"><SiNextdotjs size={15} /></span>
-              <span className="live-hover-pill" style={{ '--pill-delay': '1.5s' }} title="Python"><SiPython size={15} /></span>
-            </div>
-          </motion.div>
-
-          {/* Telemetry Strip */}
-          <motion.div
-            className="hero__metrics"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="hero__metric live-hover-pill" style={{ '--pill-delay': '0s' }}>
-              <strong>12+</strong>
-              <span>Live Systems Shipped</span>
-            </div>
-            <div className="hero__metric live-hover-pill" style={{ '--pill-delay': '0.7s' }}>
-              <strong>0 &rarr; 1</strong>
-              <span>Product Management</span>
-            </div>
-            <div className="hero__metric live-hover-pill" style={{ '--pill-delay': '1.4s' }}>
-              <strong>BE AI</strong>
-              <span>University of Mumbai</span>
-            </div>
           </motion.div>
         </div>
 

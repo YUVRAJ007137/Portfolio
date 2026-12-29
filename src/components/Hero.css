@@ -2,7 +2,7 @@
 .hero {
   position: relative;
   width: 100%;
-  padding: 96px 28px 26px;
+  padding: clamp(112px, 10vw, 152px) 5vw clamp(56px, 6vw, 96px);
   overflow: hidden;
   z-index: 3;
 }
@@ -23,12 +23,13 @@
   max-width: 1240px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.14fr 0.94fr;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
   gap: 36px;
   align-items: center;
 }
 
 .hero__left {
+  container-type: inline-size;
   position: relative;
   z-index: 4;
   display: flex;
@@ -40,15 +41,9 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: var(--accent-pill);
-  border: 1px solid rgba(var(--accent-rgb), 0.4);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--accent-bright);
-  margin-bottom: 24px;
+  font: 500 13px var(--font-mono);
+  color: var(--text-secondary);
+  margin-bottom: 28px;
 }
 
 .hero__status-dot {
@@ -56,133 +51,62 @@
   height: 7px;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
-  animation: status-pulse 2.2s ease-in-out infinite;
-}
-
-@keyframes status-pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.25); opacity: 0.7; }
 }
 
 .hero__title {
   font-family: var(--font-display);
-  font-size: clamp(36px, 4.3vw, 60px);
+  font-size: min(16cqi, 102px);
   font-weight: 700;
-  line-height: 1.07;
-  letter-spacing: -0.035em;
+  line-height: 0.96;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
   color: var(--text);
-  margin-bottom: 16px;
+  margin: 0 0 24px;
 }
 
 .hero__word {
-  display: inline-block;
+  display: block;
 }
 
-.hero__cursor {
+.hero__period {
   color: var(--accent-bright);
-  font-weight: 400;
-  animation: hero-blink 1s step-end infinite;
-}
-
-@keyframes hero-blink {
-  50% { opacity: 0; }
 }
 
 .hero__subtitle {
-  font-size: clamp(14.5px, 1.25vw, 17px);
-  font-weight: 400;
-  line-height: 1.62;
+  font-size: clamp(18px, 1.6vw, 23px);
+  line-height: 1.4;
   color: var(--text-secondary);
-  max-width: 550px;
-  margin-bottom: 22px;
+  margin: 0 0 32px;
 }
 
 .hero__actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 26px;
+  gap: 8px 24px;
 }
 
 .hero__secondary-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 45px;
-  padding: 0 18px;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--text);
-  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
 }
 
-.hero__secondary-btn:hover {
-  border-color: var(--accent);
-  background: var(--accent-tint);
-  transform: translateY(-2px);
+.hero__secondary-btn:hover,
+.hero__secondary-btn:focus-visible {
+  color: var(--accent-bright);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .hero__btn-ok {
   color: var(--green);
-}
-
-.hero__stack-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding-left: 6px;
-}
-
-.hero__stack-row span {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-secondary);
-  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.hero__stack-row span:hover {
-  color: var(--accent-bright);
-  border-color: rgba(var(--accent-rgb), 0.45);
-  transform: translateY(-2px);
-}
-
-/* Telemetry Metrics Strip */
-.hero__metrics {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
-}
-
-.hero__metric strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(22px, 2.2vw, 30px);
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-
-.hero__metric span {
-  display: block;
-  margin-top: 4px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-secondary);
 }
 
 /* Right Procedural 3D Camera Stage */
@@ -453,7 +377,7 @@
   }
 
   .hero__split {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
   }
 
@@ -464,19 +388,22 @@
 }
 
 @media (max-width: 600px) {
-  .hero__metrics {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
   .hero__actions {
-    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .cta-frame,
-  .cta-primary,
-  .hero__secondary-btn {
-    width: 100%;
-    justify-content: center;
+  .hero__split {
+    gap: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .hero .camera-stage__bar {
+    flex-direction: column;
+    padding-inline: 0;
+  }
+
+  .hero .camera-stage__quick-modes {
+    gap: clamp(0px, 100vw - 314px, 4px);
   }
 }
