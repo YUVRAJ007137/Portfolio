@@ -4,6 +4,7 @@ import { FiArrowRight, FiArrowUpRight, FiGithub } from 'react-icons/fi';
 import { projects } from '../data/portfolioData';
 import ViewfinderBox from './ViewfinderBox';
 import SlotText from './SlotText';
+import ProjectCover from './ProjectCover';
 import ProjectMockup from './ProjectMockup';
 import { LivingHeading, Tilt3DCard } from './MotionPrimitives';
 import './ProjectsTerminal.css';
@@ -104,6 +105,7 @@ const StickyCard = ({ proj, idx, total, scrollYProgress, onSelectProject }) => {
 
 const ProjectsTerminal = ({ onSelectProject }) => {
   const [activeCategory, setActiveCategory] = useState('All');
+  const [expanded, setExpanded] = useState(false);
   const stackRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: stackRef,
@@ -112,9 +114,14 @@ const ProjectsTerminal = ({ onSelectProject }) => {
 
   const featuredProjects = useMemo(() => projects.filter((p) => p.pin), []);
   const filteredProjects = useMemo(() => {
-    if (activeCategory === 'All') return projects;
+    // Lead with work that wasn't already shown in the featured stack.
+    if (activeCategory === 'All') {
+      return [...projects.filter((p) => !p.pin), ...featuredProjects];
+    }
     return projects.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
+  }, [activeCategory, featuredProjects]);
+
+  const visibleProjects = expanded ? filteredProjects : filteredProjects.slice(0, 4);
 
   return (
     <>
@@ -154,13 +161,11 @@ const ProjectsTerminal = ({ onSelectProject }) => {
         </div>
       </section>
 
-      <section className="project-index" id="projects-terminal" aria-labelledby="index-title">
+      <section className="project-index" id="projects-terminal" aria-label="Project index">
         <header className="project-index__header">
           <div>
-            <span className="section-eyebrow" aria-live="polite">
-              02 / {filteredProjects.length} projects
-            </span>
-            <h2 id="index-title" className="section-title">Project Index<span>.</span></h2>
+            <ViewfinderBox compact>02 // PROJECT ARCHIVE</ViewfinderBox>
+            <LivingHeading as="h2" className="section-title">Project Index.</LivingHeading>
           </div>
           <div className="project-index__filters" role="group" aria-label="Filter projects by category">
             {categories.map((cat) => (
@@ -168,7 +173,10 @@ const ProjectsTerminal = ({ onSelectProject }) => {
                 key={cat}
                 type="button"
                 aria-pressed={activeCategory === cat}
-                onClick={() => setActiveCategory(cat)}
+                onClick={() => {
+                  setActiveCategory(cat);
+                  setExpanded(false);
+                }}
               >
                 {cat}
               </button>
@@ -176,8 +184,8 @@ const ProjectsTerminal = ({ onSelectProject }) => {
           </div>
         </header>
 
-        <ul className="project-index__list">
-          {filteredProjects.map((proj, index) => (
+        <ul className="project-index__list" id="project-grid">
+          {visibleProjects.map((proj) => (
             <li key={proj.id} className="project-entry">
               <button
                 type="button"
@@ -185,31 +193,45 @@ const ProjectsTerminal = ({ onSelectProject }) => {
                 onClick={() => onSelectProject?.(proj)}
                 aria-haspopup="dialog"
               >
-                <span className="project-entry__number" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
+                <ProjectCover project={proj} />
                 <span className="project-entry__name">{proj.name}</span>
                 <span className="project-entry__summary">{proj.summary}</span>
-                <span className="project-entry__tech">{proj.stack[0]}</span>
-                <FiArrowRight size={18} aria-hidden="true" />
               </button>
-              <div className="project-entry__links">
-                {proj.liveUrl && (
-                  <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer"
-                    aria-label={`${proj.name} live demo`} title="Live demo">
-                    <FiArrowUpRight size={19} />
-                  </a>
-                )}
-                {proj.githubUrl && (
-                  <a href={proj.githubUrl} target="_blank" rel="noopener noreferrer"
-                    aria-label={`${proj.name} GitHub repository`} title="GitHub repository">
-                    <FiGithub size={17} />
-                  </a>
-                )}
+              <div className="project-entry__footer">
+                <span>{proj.stack[0]}</span>
+                <div className="project-entry__links">
+                  {proj.liveUrl && (
+                    <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer"
+                      aria-label={`${proj.name} live demo`} title="Live demo">
+                      <FiArrowUpRight size={19} />
+                    </a>
+                  )}
+                  {proj.githubUrl && (
+                    <a href={proj.githubUrl} target="_blank" rel="noopener noreferrer"
+                      aria-label={`${proj.name} GitHub repository`} title="GitHub repository">
+                      <FiGithub size={17} />
+                    </a>
+                  )}
+                </div>
               </div>
             </li>
           ))}
         </ul>
+        {filteredProjects.length > 4 && (
+          <button
+            type="button"
+            className="project-index__more"
+            aria-controls="project-grid"
+            aria-expanded={expanded}
+            onClick={() => {
+              if (expanded) document.getElementById('projects-terminal')?.scrollIntoView();
+              setExpanded(!expanded);
+            }}
+          >
+            {expanded ? 'Show fewer projects' : `View all ${filteredProjects.length} projects`}
+            <FiArrowRight aria-hidden="true" />
+          </button>
+        )}
       </section>
     </>
   );
