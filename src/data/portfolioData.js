@@ -77,6 +77,7 @@ export const projects = [
     metric: "5K+ Play Store Installs",
     category: "Full-Stack",
     surface: "light",
+    summary: "Local food and grocery delivery",
     description:
       "Production hyperlocal food & grocery delivery platform live on Google Play (5K+ downloads) serving Satana (Nashik), connecting 38+ restaurants, 880+ grocery essentials, kitchens, and delivery riders.",
     problem:
@@ -159,6 +160,7 @@ export const projects = [
     metric: "Microsoft Store · MSIX",
     category: "Systems",
     surface: "accent",
+    summary: "Desktop streaming for Windows",
     description:
       "A lightweight Windows desktop app (live on the Microsoft Store) that streams local video and audio files straight from your PC to phones, tablets, and laptops on the same Wi-Fi—with synced playback, subtitles, and chat right in any browser.",
     problem:
@@ -262,6 +264,7 @@ export const projects = [
     metric: "<100ms inference",
     category: "AI / ML",
     surface: "light", // Sheryians alternating card surfaces: light -> accent -> dark
+    summary: "Live camera threat detection",
     description:
       "Real-time AI threat detection web app processing live camera streams to flag dangerous objects and high-risk motion in under 100ms.",
     problem:
@@ -288,6 +291,7 @@ export const projects = [
     metric: "E2EE Messaging",
     category: "Full-Stack",
     surface: "accent",
+    summary: "Private messaging and file sharing",
     description:
       "Secure Made-in-India messaging and file-sharing web app inspired by WhatsApp, featuring real-time rooms and end-to-end encrypted file transfers.",
     problem:
@@ -314,6 +318,7 @@ export const projects = [
     metric: "Gemini Powered",
     category: "AI / ML",
     surface: "dark",
+    summary: "AI triage for public complaints",
     description:
       "AI-powered grievance management operating system that categorizes incoming complaints, prioritizes urgency, and tracks resolution workflows end-to-end.",
     problem:
@@ -339,6 +344,7 @@ export const projects = [
     shortTag: "Decision ML",
     metric: "AI Ballot Assist",
     category: "AI / ML",
+    summary: "Civic research for voters",
     description:
       "AI-assisted voting and civic decision-support platform helping citizens compare candidates and manifestos with ML-powered summaries.",
     problem:
@@ -362,6 +368,7 @@ export const projects = [
     shortTag: "Multi-Tenant SaaS",
     metric: "Live QR Menus",
     category: "Full-Stack",
+    summary: "Digital menus for restaurants",
     description:
       "Multi-restaurant digital menu SaaS enabling owners to create, organize, and publish live-updating menus backed by PostgreSQL.",
     problem:
@@ -385,6 +392,7 @@ export const projects = [
     shortTag: "Local Diffusion",
     metric: "Zero API Limits",
     category: "AI / ML",
+    summary: "Local image generation with Stable Diffusion",
     description:
       "Local Stable Diffusion v1 image generation app with custom Flask + Gradio controls so creators can iterate offline with zero API fees.",
     problem:
@@ -407,6 +415,7 @@ export const projects = [
     shortTag: "Agency Web",
     metric: "5-Day Ship",
     category: "Full-Stack",
+    summary: "Agency website for Tech Desk Studio",
     description:
       "Production agency website for Tech Desk Studio crafted with responsive motion choreography, conversion-first sections, and fast load times.",
     problem:
@@ -429,6 +438,7 @@ export const projects = [
     shortTag: "Operations ERP",
     metric: "End-to-End Ops",
     category: "Systems",
+    summary: "Student and driving school operations",
     description:
       "Full-stack operations portal for driving schools handling student enrollment, instructor slot scheduling, and fee payment tracking.",
     problem:
@@ -451,6 +461,7 @@ export const projects = [
     shortTag: "GovTech SIH '26",
     metric: "Multi-Role Portal",
     category: "Full-Stack",
+    summary: "Public land acquisition workflows",
     description:
       "Smart India Hackathon 2026 prototype streamlining public land acquisition, parcel verification, compensation tracking, and objection resolution.",
     problem:
@@ -474,6 +485,7 @@ export const projects = [
     shortTag: "GDG Hackathon",
     metric: "Gemini + Maps",
     category: "AI / ML",
+    summary: "Find nearby hackathon teammates",
     description:
       "Proximity-based developer networking and hackathon teammate discovery platform built with Flutter, OpenStreetMap, Firebase, and Gemini 1.5 Flash.",
     problem:
@@ -497,6 +509,7 @@ export const projects = [
     shortTag: "3D WebGL",
     metric: "Three.js + Lenis",
     category: "Full-Stack",
+    summary: "Interactive 3D automotive study",
     description:
       "Scroll-driven interactive 3D automotive study featuring PCHIP Hermite spline camera choreography, exploded subsystems, and custom PBR shaders.",
     problem:
@@ -520,6 +533,7 @@ export const projects = [
     shortTag: "AI + OCR",
     metric: "Groq Streaming",
     category: "AI / ML",
+    summary: "Study help from scans and PDFs",
     description:
       "AI-powered academic assignment solver with browser OCR, PDF parsing, streaming structured answers, KaTeX math, Mermaid diagrams, and PDF export.",
     problem:
@@ -543,6 +557,7 @@ export const projects = [
     shortTag: "Dual-Engine ML",
     metric: "<2ms SVM + Gemini",
     category: "AI / ML",
+    summary: "News verification with two models",
     description:
       "Dual-engine news verification platform pairing sub-2ms Platt-calibrated Linear SVM classification with Google Gemini factual arbitration and MySQL telemetry.",
     problem:
@@ -565,6 +580,7 @@ export const projects = [
     shortTag: "Workflow RBAC",
     metric: "Supabase RLS",
     category: "Systems",
+    summary: "Three-stage document review",
     description:
       "Zero-backend three-stage institutional document approval platform enforcing Staff, Principal, and President sign-offs with Supabase Row-Level Security.",
     problem:

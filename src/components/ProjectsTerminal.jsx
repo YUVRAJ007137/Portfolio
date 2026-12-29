@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { FiArrowRight, FiArrowUpRight, FiGithub, FiTerminal } from 'react-icons/fi';
+import { FiArrowRight, FiArrowUpRight, FiGithub } from 'react-icons/fi';
 import { projects } from '../data/portfolioData';
 import ViewfinderBox from './ViewfinderBox';
 import SlotText from './SlotText';
@@ -102,22 +102,6 @@ const StickyCard = ({ proj, idx, total, scrollYProgress, onSelectProject }) => {
   );
 };
 
-const terminalListVariants = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.055, delayChildren: 0.08 },
-  },
-};
-
-const terminalRowVariants = {
-  hidden: { opacity: 0, x: -18 },
-  show: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.42, ease: [0.16, 1, 0.3, 1] },
-  },
-};
-
 const ProjectsTerminal = ({ onSelectProject }) => {
   const [activeCategory, setActiveCategory] = useState('All');
   const stackRef = useRef(null);
@@ -170,124 +154,62 @@ const ProjectsTerminal = ({ onSelectProject }) => {
         </div>
       </section>
 
-      {/* Part 2: 3D Interactive Terminal Index */}
-      <section className="terminal-section" id="projects-terminal">
-        <div className="terminal-section__inner">
-          <motion.div
-            className="terminal-section__header"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.55 }}
-          >
-            <div>
-              <span className="section-eyebrow">02 // COMPLETE REPOSITORY INDEX</span>
-              <LivingHeading as="h2" className="section-title terminal-section__title">
-                Projects Terminal
-              </LivingHeading>
-            </div>
+      <section className="project-index" id="projects-terminal" aria-labelledby="index-title">
+        <header className="project-index__header">
+          <div>
+            <span className="section-eyebrow" aria-live="polite">
+              02 / {filteredProjects.length} projects
+            </span>
+            <h2 id="index-title" className="section-title">Project Index<span>.</span></h2>
+          </div>
+          <div className="project-index__filters" role="group" aria-label="Filter projects by category">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                aria-pressed={activeCategory === cat}
+                onClick={() => setActiveCategory(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </header>
 
-            <div className="terminal-filters" role="tablist" aria-label="Filter projects by category">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeCategory === cat}
-                  className={`terminal-filter ${activeCategory === cat ? 'terminal-filter--active' : ''}`}
-                  onClick={() => setActiveCategory(cat)}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </motion.div>
-
-          <Tilt3DCard
-            maxTilt={2.2}
-            disableFloat
-            className="terminal-box"
-            initial={{ opacity: 0, scale: 0.96, y: 24 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="terminal-box__bar">
-              <div className="terminal-box__dots" aria-hidden="true">
-                <span />
-                <span />
-                <span />
+        <ul className="project-index__list">
+          {filteredProjects.map((proj, index) => (
+            <li key={proj.id} className="project-entry">
+              <button
+                type="button"
+                className="project-entry__details"
+                onClick={() => onSelectProject?.(proj)}
+                aria-haspopup="dialog"
+              >
+                <span className="project-entry__number" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="project-entry__name">{proj.name}</span>
+                <span className="project-entry__summary">{proj.summary}</span>
+                <span className="project-entry__tech">{proj.stack[0]}</span>
+                <FiArrowRight size={18} aria-hidden="true" />
+              </button>
+              <div className="project-entry__links">
+                {proj.liveUrl && (
+                  <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer"
+                    aria-label={`${proj.name} live demo`} title="Live demo">
+                    <FiArrowUpRight size={19} />
+                  </a>
+                )}
+                {proj.githubUrl && (
+                  <a href={proj.githubUrl} target="_blank" rel="noopener noreferrer"
+                    aria-label={`${proj.name} GitHub repository`} title="GitHub repository">
+                    <FiGithub size={17} />
+                  </a>
+                )}
               </div>
-              <span className="terminal-box__cmd">
-                <FiTerminal size={13} />
-                ~/yuvraj/projects $ ls -la --filter={activeCategory.toLowerCase().replace(/\s+/g, '')}
-              </span>
-              <span className="terminal-box__count">{filteredProjects.length} repos</span>
-            </div>
-
-            <motion.div
-              key={activeCategory}
-              className="terminal-rows"
-              variants={terminalListVariants}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: '-40px' }}
-            >
-              {filteredProjects.map((proj) => (
-                <motion.div key={proj.id} className="terminal-row" variants={terminalRowVariants}>
-                  <button
-                    type="button"
-                    className="terminal-row__main"
-                    onClick={() => onSelectProject?.(proj)}
-                  >
-                    <span className={`terminal-row__pin ${proj.pin ? 'terminal-row__pin--star' : ''}`} aria-hidden="true">
-                      {proj.pin ? '★' : '▸'}
-                    </span>
-                    <span className="terminal-row__name">{proj.name}</span>
-                    <span className="terminal-row__tag">[{proj.stack[0]}]</span>
-                    <span className="terminal-row__desc">{proj.description}</span>
-                    <span className="terminal-row__time">{proj.builtIn}</span>
-                    <span className="terminal-row__arrow" aria-hidden="true">
-                      Inspect <FiArrowRight size={13} />
-                    </span>
-                  </button>
-
-                  <div className="terminal-row__ext">
-                    {proj.liveUrl && (
-                      <a
-                        href={proj.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${proj.name} live demo`}
-                        title="Live Demo"
-                      >
-                        <FiArrowUpRight size={15} />
-                      </a>
-                    )}
-                    {proj.githubUrl && (
-                      <a
-                        href={proj.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${proj.name} GitHub repository`}
-                        title="GitHub Repository"
-                      >
-                        <FiGithub size={15} />
-                      </a>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-
-            <div className="terminal-box__footer">
-              <span>Click any row to open architecture breakdown</span>
-              <span className="terminal-box__cursor">
-                ~/yuvraj/projects $ <i />
-              </span>
-            </div>
-          </Tilt3DCard>
-        </div>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );

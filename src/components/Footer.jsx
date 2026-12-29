@@ -43,7 +43,7 @@ const Footer = () => {
             <h4>Navigation</h4>
             <Link to="/">Home</Link>
             <Link to="/#projects">Featured Work</Link>
-            <Link to="/#projects-terminal">Terminal Index</Link>
+            <Link to="/#projects-terminal">Project Index</Link>
             <Link to="/#work">Experience</Link>
           </div>
 
